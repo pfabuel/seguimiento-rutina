@@ -16,6 +16,11 @@ export function dayKeyFromDate(date) {
   return JS_DAY_TO_KEY[date.getDay()];
 }
 
+export function parseDateISO(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
 export function formatDateISO(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -24,8 +29,7 @@ export function formatDateISO(date) {
 }
 
 export function formatDateHuman(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
+  const date = parseDateISO(dateStr);
   const label = date.toLocaleDateString('es-ES', {
     weekday: 'long',
     day: 'numeric',

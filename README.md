@@ -27,9 +27,13 @@ Pages, Netlify, Vercel, etc.) sin configuración adicional.
   tocan, con un hueco para el peso y las repeticiones de cada serie. Debajo de
   cada serie aparece la referencia de la última vez que hiciste ese mismo día
   ("Última vez: 60 kg × 10"), y el propio campo se rellena como placeholder
-  con ese valor. Se guarda automáticamente mientras escribes.
-- **Rutina**: edita los ejercicios, series y repeticiones objetivo de cada
-  día de la semana, o marca un día como descanso.
+  con ese valor. Se guarda automáticamente mientras escribes. Un selector de
+  fecha y un calendario desplegable (📅) permiten ver o rellenar cualquier
+  día, no solo el de hoy — el calendario marca los días que ya tienen
+  entrenamiento registrado.
+- **Rutina**: edita los ejercicios, músculo trabajado, series y repeticiones
+  objetivo de cada día de la semana, o marca un día como descanso. Trae
+  precargada una rutina PPL de 5 días (Empuje / Tracción / Piernas).
 - **Historial**: repasa las sesiones registradas, con el detalle de cada
   serie, y elimina las que quieras.
 - **Ajustes**: exporta un backup en `.json` o impórtalo (útil al cambiar de

@@ -1,9 +1,9 @@
-import { getSessions, deleteSession } from './storage.js';
+import { getSessions, deleteSession, sessionHasData } from './storage.js';
 import { DAY_LABELS, formatDateHuman, escapeHtml } from './utils.js';
 
 export function renderHistory(container) {
   const sessions = getSessions()
-    .filter((s) => s.entries.some((e) => e.sets.some((set) => set.weight !== '' || set.reps !== '')))
+    .filter(sessionHasData)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   if (sessions.length === 0) {

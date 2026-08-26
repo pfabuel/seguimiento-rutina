@@ -4,6 +4,17 @@ import { DAY_KEYS, DAY_LABELS, uid, escapeHtml } from './utils.js';
 let routine = null;
 let saveTimer = null;
 
+// El objeto routine ya está al día en memoria en cada pulsación; esto solo
+// adelanta la escritura a localStorage que el debounce retrasaba, para no
+// perder la última pulsación al cambiar de pestaña.
+export function flushPendingRoutine() {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (routine) saveRoutine(routine);
+  }
+}
+
 export function renderRoutine(container) {
   routine = getRoutine();
 
@@ -50,6 +61,7 @@ function exerciseRowHtml(ex) {
   return `
     <div class="exercise-row" data-id="${ex.id}">
       <input type="text" class="ex-name" placeholder="Nombre del ejercicio" value="${escapeHtml(ex.name)}" />
+      <input type="text" class="ex-muscle" placeholder="Músculo (opcional)" value="${escapeHtml(ex.muscle || '')}" />
       <input type="number" class="ex-sets" placeholder="Series" min="1" value="${ex.sets}" />
       <input type="text" class="ex-reps" placeholder="Reps (ej. 8-12)" value="${escapeHtml(ex.reps)}" />
       <button type="button" class="btn-remove-exercise" title="Eliminar ejercicio">✕</button>
@@ -82,7 +94,7 @@ function bindDayCard(card) {
 
   const addBtn = card.querySelector('.btn-add-exercise');
   addBtn.addEventListener('click', () => {
-    const newEx = { id: uid(), name: '', sets: 3, reps: '' };
+    const newEx = { id: uid(), name: '', muscle: '', sets: 3, reps: '' };
     routine[dayKey].exercises.push(newEx);
     scheduleSave();
     const list = card.querySelector('.exercises-list');
@@ -102,6 +114,10 @@ function bindExerciseRow(row, dayKey) {
 
   row.querySelector('.ex-name').addEventListener('input', (e) => {
     getExercise().name = e.target.value;
+    scheduleSave();
+  });
+  row.querySelector('.ex-muscle').addEventListener('input', (e) => {
+    getExercise().muscle = e.target.value;
     scheduleSave();
   });
   row.querySelector('.ex-sets').addEventListener('input', (e) => {
