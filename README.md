@@ -11,15 +11,21 @@ conexión a internet una vez cargada.
 
 ## Cómo usarla
 
-Solo hace falta servir los archivos estáticos, por ejemplo:
+**Opción rápida**: `standalone.html` es la app entera empaquetada en un único
+archivo. Súbelo a cualquier hosting estático (GitHub Pages, Netlify, Vercel,
+un hosting propio...) y abre la URL resultante desde el móvil — los datos se
+quedan guardados en ese navegador entre usos, siempre que sea la misma URL y
+no se borren los datos del sitio.
+
+**Desarrollo**: los archivos `index.html` + `css/` + `js/` son la versión
+modular (más cómoda para editar código). Para probarla localmente:
 
 ```bash
 npx http-server -p 8080
 ```
 
-y abrir `http://localhost:8080` en el navegador (funciona bien también desde
-el móvil). También puedes desplegarla en cualquier hosting estático (GitHub
-Pages, Netlify, Vercel, etc.) sin configuración adicional.
+y abrir `http://localhost:8080` en el navegador. También se puede desplegar
+igual que `standalone.html` en cualquier hosting estático.
 
 ## Secciones
 

@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="theme-color" content="#0f1420" />
+<title>Rutina PPL</title>
+<style>
+:root {
+  --bg: #0f1420;
+  --surface: #1a2133;
+  --surface-2: #232c42;
+  --border: #2e3852;
+  --text: #eef1f8;
+  --text-dim: #9aa4bd;
+  --accent: #5b8def;
+  --accent-2: #22c58b;
+  --danger: #f0576b;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 90px;
+}
+
+.topbar {
+  padding: 18px 20px 10px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 5;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+#app {
+  flex: 1;
+  padding: 8px 16px 24px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 10;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 4px 10px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 2px solid transparent;
+}
+
+.nav-item.active {
+  color: var(--accent);
+  border-top-color: var(--accent);
+}
+
+/* Date bar + calendar */
+.date-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+
+.date-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.date-bar .btn-secondary {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.date-bar .btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.calendar-container {
+  margin-bottom: 10px;
+}
+
+.calendar-widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px 14px;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.cal-nav-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-grid-labels {
+  margin-bottom: 4px;
+}
+
+.cal-grid-labels span {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border: none;
+  cursor: pointer;
+}
+
+.cal-cell.cal-empty {
+  background: transparent;
+  cursor: default;
+}
+
+.cal-cell.logged {
+  background: rgba(91, 141, 239, 0.18);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cal-cell.today {
+  box-shadow: inset 0 0 0 1.5px var(--text-dim);
+}
+
+.cal-cell.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Headers */
+.today-header, .routine-header, .history-header, .settings-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 2px 14px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.today-header h2, .routine-header h2, .history-header h2, .settings-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.today-subtitle {
+  width: 100%;
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.save-indicator {
+  font-size: 12px;
+  color: var(--accent-2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.save-indicator.visible {
+  opacity: 1;
+}
+
+/* Rest day */
+.rest-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.rest-emoji {
+  font-size: 40px;
+  margin: 0 0 8px;
+}
+
+.rest-hint {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Exercise cards (Hoy) */
+.exercise-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 14px 10px;
+  margin-bottom: 12px;
+}
+
+.exercise-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.exercise-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.exercise-muscle {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.exercise-target {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 20px 1fr 14px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.set-num {
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+}
+
+.set-x {
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.set-row input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 6px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.set-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.set-ref {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: -2px;
+  margin-bottom: 2px;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Routine editor */
+.day-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.day-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.day-card-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.rest-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.day-title-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.exercise-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 55px 80px 26px;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.exercise-row input {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 6px;
+  font-size: 13px;
+  width: 100%;
+}
+
+.btn-remove-exercise {
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-add-exercise {
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* History */
+.history-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.history-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.history-day-badge {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.btn-delete-session {
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+.history-card-body {
+  display: none;
+  padding: 0 14px 14px;
+}
+
+.history-card.open .history-card-body {
+  display: block;
+}
+
+.history-exercise {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.history-exercise-name {
+  color: var(--text);
+}
+
+.history-sets {
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.empty-state {
+  color: var(--text-dim);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Settings */
+.settings-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.settings-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.settings-hint {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin: 0 0 12px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.backup-textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  resize: vertical;
+  margin-top: 8px;
+}
+
+/* Confirm / toast */
+.confirm-armed {
+  background: var(--danger) !important;
+  color: #fff !important;
+  border-color: var(--danger) !important;
+}
+
+.ui-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 100;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.ui-toast.show {
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>💪 Mi rutina</h1>
+</header>
+
+<main id="app"></main>
+
+<nav id="bottom-nav" class="bottom-nav"></nav>
+
+<script>
+(function () {
+  'use strict';
+
+  var Modules = {};
+
+  // ---------------------------------------------------------------------
+  // utils
+  // ---------------------------------------------------------------------
+  Modules.utils = (function () {
+    var DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    var DAY_LABELS = {
+      mon: 'Lunes', tue: 'Martes', wed: 'Miércoles', thu: 'Jueves',
+      fri: 'Viernes', sat: 'Sábado', sun: 'Domingo',
+    };
+    var JS_DAY_TO_KEY = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+    function dayKeyFromDate(date) {
+      return JS_DAY_TO_KEY[date.getDay()];
+    }
+    function parseDateISO(dateStr) {
+      var parts = dateStr.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+    function formatDateISO(date) {
+      var y = date.getFullYear();
+      var m = String(date.getMonth() + 1).padStart(2, '0');
+      var d = String(date.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+    function formatDateHuman(dateStr) {
+      var date = parseDateISO(dateStr);
+      var label = date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
+    }
+    function uid() {
+      return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+    function escapeHtml(str) {
+      var div = document.createElement('div');
+      div.textContent = str == null ? '' : str;
+      return div.innerHTML;
+    }
+
+    return { DAY_KEYS: DAY_KEYS, DAY_LABELS: DAY_LABELS, dayKeyFromDate: dayKeyFromDate, parseDateISO: parseDateISO, formatDateISO: formatDateISO, formatDateHuman: formatDateHuman, uid: uid, escapeHtml: escapeHtml };
+  })();
+
+  // ---------------------------------------------------------------------
+  // ui (small helpers: two-step confirm on buttons, toast messages)
+  // ---------------------------------------------------------------------
+  Modules.ui = (function () {
+    function armConfirm(button, confirmText, onConfirm) {
+      var armed = false;
+      var resetTimer = null;
+      var originalText = button.textContent;
+      button.addEventListener('click', function () {
+        if (!armed) {
+          armed = true;
+          button.textContent = confirmText;
+          button.classList.add('confirm-armed');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            armed = false;
+            button.textContent = originalText;
+            button.classList.remove('confirm-armed');
+          }, 3000);
+        } else {
+          clearTimeout(resetTimer);
+          onConfirm();
+        }
+      });
+    }
+
+    var toastTimer = null;
+    function toast(message) {
+      var el = document.getElementById('ui-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'ui-toast';
+        el.className = 'ui-toast';
+        document.body.appendChild(el);
+      }
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+
+    return { armConfirm: armConfirm, toast: toast };
+  })();
+
+  // ---------------------------------------------------------------------
+  // storage (localStorage, wrapped defensively since some artifact
+  // preview contexts can throw on access)
+  // ---------------------------------------------------------------------
+  Modules.storage = (function () {
+    var DAY_KEYS = Modules.utils.DAY_KEYS;
+    var uid = Modules.utils.uid;
+
+    var ROUTINE_KEY = 'rutina-tracker:routine:v1';
+    var SESSIONS_KEY = 'rutina-tracker:sessions:v1';
+
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+    }
+    function safeRemove(key) {
+      try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+
+    function defaultRoutine() {
+      var routine = {};
+      DAY_KEYS.forEach(function (key) {
+        routine[key] = { title: '', rest: true, exercises: [] };
+      });
+      return routine;
+    }
+
+    function ex(name, muscle, sets, reps) {
+      return { id: uid(), name: name, muscle: muscle, sets: sets, reps: reps };
+    }
+
+    function seedRoutine() {
+      var r = defaultRoutine();
+      r.mon = {
+        title: 'Empuje', rest: false,
+        exercises: [
+          ex('Press banca con barra', 'Pecho medio', 4, '4-6'),
+          ex('Press inclinado en multipower', 'Pecho superior', 3, '8-10'),
+          ex('Contractor de pecho en máquina', 'Pecho interior', 3, '10-12'),
+          ex('Press militar con mancuernas', 'Hombro anterior', 4, '6-8'),
+          ex('Elevaciones laterales en polea unilateral', 'Hombro lateral', 3, '12-15'),
+          ex('Extensiones de tríceps en polea alta con cuerda', 'Tríceps cabeza lateral', 3, '10-12'),
+          ex('Catana de tríceps en polea (hacia delante)', 'Tríceps cabeza larga', 3, '10-12'),
+        ],
+      };
+      r.tue = {
+        title: 'Tracción', rest: false,
+        exercises: [
+          ex('Jalón al pecho en máquina agarre abierto', 'Dorsal · anchura', 4, '6-8'),
+          ex('Remo en máquina agarre abierto', 'Trapecio · romboides · grosor', 3, '8-10'),
+          ex('Pullover en polea alta con barra larga', 'Dorsal en estiramiento', 3, '10-12'),
+          ex('Face pull en polea alta con cuerda', 'Hombro posterior', 3, '12-15'),
+          ex('Curl de bíceps con barra Z', 'Bíceps rango medio', 4, '6-8'),
+          ex('Curl de bíceps en banco inclinado máquina', 'Bíceps en estiramiento', 3, '12-15'),
+          ex('Curl martillo en polea baja con cuerda', 'Braquial · braquiorradial', 3, '10-12'),
+        ],
+      };
+      r.wed = {
+        title: 'Piernas', rest: false,
+        exercises: [
+          ex('Prensa de piernas', 'Cuádriceps', 4, '6-8'),
+          ex('Extensiones de cuádriceps en máquina', 'Cuádriceps aislamiento', 3, '10-12'),
+          ex('Peso muerto rumano con barra', 'Isquios · Glúteo', 3, '8-10'),
+          ex('Curl femoral en máquina sentado', 'Isquios aislamiento', 3, '12-15'),
+          ex('Hip thrust con barra', 'Glúteo máximo', 3, '10-12'),
+          ex('Gemelos en máquina de pie', 'Gemelo · sóleo', 4, '12-15'),
+          ex('Elevaciones laterales con mancuernas', 'Hombro lateral', 3, '12-15'),
+        ],
+      };
+      r.thu = {
+        title: 'Empuje', rest: false,
+        exercises: [
+          ex('Press plano con mancuernas', 'Pecho medio', 3, '8-10'),
+          ex('Press inclinado con mancuernas', 'Pecho superior', 3, '8-10'),
+          ex('Aperturas en polea alta', 'Pecho inferior', 3, '10-12'),
+          ex('Press de hombros en máquina', 'Hombro anterior', 3, '8-10'),
+          ex('Elevaciones laterales en máquina', 'Hombro lateral', 3, '12-15'),
+          ex('Extensiones de tríceps en polea alta con cuerda', 'Tríceps cabeza lateral', 3, '10-12'),
+          ex('Press de tríceps en máquina', 'Tríceps global', 3, '12-15'),
+        ],
+      };
+      r.fri = {
+        title: 'Tracción', rest: false,
+        exercises: [
+          ex('Jalón al pecho agarre cerrado neutro', 'Dorsal bajo · redondo mayor', 4, '6-8'),
+          ex('Remo en máquina agarre cerrado', 'Dorsal · grosor', 3, '8-10'),
+          ex('Jalón al pecho agarre supino', 'Dorsal · espalda alta', 3, '10-12'),
+          ex('Deltoides posterior en máquina (Pec Deck)', 'Hombro posterior', 3, '12-15'),
+          ex('Bíceps predicador en máquina', 'Bíceps contracción máxima', 3, '6-8'),
+          ex('Curl de bíceps en polea baja con barra', 'Bíceps tensión constante', 3, '10-12'),
+          ex('Curl martillo con mancuernas', 'Braquial · braquiorradial', 3, '10-12'),
+        ],
+      };
+      r.sat = { title: 'Descanso', rest: true, exercises: [] };
+      r.sun = { title: 'Descanso', rest: true, exercises: [] };
+      return r;
+    }
+
+    function getRoutine() {
+      var raw = safeGet(ROUTINE_KEY);
+      if (!raw) {
+        var seeded = seedRoutine();
+        saveRoutine(seeded);
+        return seeded;
+      }
+      try {
+        var parsed = JSON.parse(raw);
+        return Object.assign(defaultRoutine(), parsed);
+      } catch (e) {
+        return defaultRoutine();
+      }
+    }
+    function saveRoutine(routine) {
+      safeSet(ROUTINE_KEY, JSON.stringify(routine));
+    }
+    function getSessions() {
+      var raw = safeGet(SESSIONS_KEY);
+      if (!raw) return [];
+      try {
+        var parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveSessions(sessions) {
+      safeSet(SESSIONS_KEY, JSON.stringify(sessions));
+    }
+    function getSessionByDate(date) {
+      return getSessions().filter(function (s) { return s.date === date; })[0] || null;
+    }
+    function upsertSession(session) {
+      var sessions = getSessions();
+      var idx = sessions.findIndex(function (s) { return s.date === session.date; });
+      if (idx >= 0) sessions[idx] = session; else sessions.push(session);
+      saveSessions(sessions);
+    }
+    function deleteSession(date) {
+      saveSessions(getSessions().filter(function (s) { return s.date !== date; }));
+    }
+    function sessionHasData(session) {
+      return session.entries.some(function (e) {
+        return e.sets.some(function (set) { return set.weight !== '' || set.reps !== ''; });
+      });
+    }
+    function getLoggedDates() {
+      var set = new Set();
+      getSessions().filter(sessionHasData).forEach(function (s) { set.add(s.date); });
+      return set;
+    }
+    function getLastSessionForDayKey(dayKey, beforeDate) {
+      var sessions = getSessions()
+        .filter(function (s) { return s.dayKey === dayKey && s.date < beforeDate; })
+        .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      return sessions[0] || null;
+    }
+    function exportData() {
+      return JSON.stringify({ routine: getRoutine(), sessions: getSessions(), exportedAt: new Date().toISOString() }, null, 2);
+    }
+    function importData(jsonStr) {
+      var data = JSON.parse(jsonStr);
+      if (data.routine) saveRoutine(Object.assign(defaultRoutine(), data.routine));
+      if (Array.isArray(data.sessions)) saveSessions(data.sessions);
+    }
+    function resetAllData() {
+      safeRemove(ROUTINE_KEY);
+      safeRemove(SESSIONS_KEY);
+    }
+
+    return {
+      getRoutine: getRoutine, saveRoutine: saveRoutine, getSessions: getSessions, saveSessions: saveSessions,
+      getSessionByDate: getSessionByDate, upsertSession: upsertSession, deleteSession: deleteSession,
+      sessionHasData: sessionHasData, getLoggedDates: getLoggedDates, getLastSessionForDayKey: getLastSessionForDayKey,
+      exportData: exportData, importData: importData, resetAllData: resetAllData,
+    };
+  })();
+
+  // ---------------------------------------------------------------------
+  // calendar
+  // ---------------------------------------------------------------------
+  Modules.calendar = (function () {
+    var getLoggedDates = Modules.storage.getLoggedDates;
+    var formatDateISO = Modules.utils.formatDateISO;
+
+    var MONTH_NAMES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    var WEEKDAY_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+    function calendarHtml(viewDate, selectedDate) {
+      var year = viewDate.getFullYear();
+      var month = viewDate.getMonth();
+      var loggedDates = getLoggedDates();
+      var todayISO = formatDateISO(new Date());
+
+      var firstDay = new Date(year, month, 1);
+      var startDow = firstDay.getDay();
+      startDow = startDow === 0 ? 7 : startDow;
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      var cells = '';
+      for (var i = 1; i < startDow; i++) {
+        cells += '<span class="cal-cell cal-empty"></span>';
+      }
+      for (var d = 1; d <= daysInMonth; d++) {
+        var dateStr = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        var classes = ['cal-cell'];
+        if (loggedDates.has(dateStr)) classes.push('logged');
+        if (dateStr === todayISO) classes.push('today');
+        if (dateStr === selectedDate) classes.push('selected');
+        cells += '<button type="button" class="' + classes.join(' ') + '" data-date="' + dateStr + '">' + d + '</button>';
+      }
+
+      return (
+        '<div class="calendar-widget">' +
+          '<div class="cal-header">' +
+            '<button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Mes anterior">‹</button>' +
+            '<span class="cal-title">' + MONTH_NAMES[month] + ' ' + year + '</span>' +
+            '<button type="button" class="cal-nav-btn" id="cal-next" aria-label="Mes siguiente">›</button>' +
+          '</div>' +
+          '<div class="cal-grid cal-grid-labels">' + WEEKDAY_LABELS.map(function (l) { return '<span>' + l + '</span>'; }).join('') + '</div>' +
+          '<div class="cal-grid">' + cells + '</div>' +
+        '</div>'
+      );
+    }
+
+    function bindCalendar(container, viewDate, selectedDate, callbacks) {
+      container.innerHTML = calendarHtml(viewDate, selectedDate);
+      container.querySelector('#cal-prev').addEventListener('click', function () {
+        callbacks.onMonthChange(new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1));
+      });
+      container.querySelector('#cal-next').addEventListener('click', function () {
+        callbacks.onMonthChange(new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1));
+      });
+      container.querySelectorAll('.cal-cell[data-date]').forEach(function (btn) {
+        btn.addEventListener('click', function () { callbacks.onSelectDate(btn.dataset.date); });
+      });
+    }
+
+    return { calendarHtml: calendarHtml, bindCalendar: bindCalendar };
+  })();
+
+  // ---------------------------------------------------------------------
+  // today
+  // ---------------------------------------------------------------------
+  Modules.today = (function () {
+    var getRoutine = Modules.storage.getRoutine;
+    var getSessionByDate = Modules.storage.getSessionByDate;
+    var getLastSessionForDayKey = Modules.storage.getLastSessionForDayKey;
+    var upsertSession = Modules.storage.upsertSession;
+    var deleteSession = Modules.storage.deleteSession;
+    var dayKeyFromDate = Modules.utils.dayKeyFromDate;
+    var formatDateISO = Modules.utils.formatDateISO;
+    var formatDateHuman = Modules.utils.formatDateHuman;
+    var parseDateISO = Modules.utils.parseDateISO;
+    var escapeHtml = Modules.utils.escapeHtml;
+    var bindCalendar = Modules.calendar.bindCalendar;
+    var armConfirm = Modules.ui.armConfirm;
+
+    var saveTimer = null;
+    var currentSession = null;
+    var flashTimer = null;
+
+    var selectedDate = null;
+    var calendarOpen = false;
+    var calendarViewDate = null;
+
+    function flushPendingToday() {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        if (currentSession) upsertSession(currentSession);
+      }
+    }
+
+    function startOfMonth(date) {
+      return new Date(date.getFullYear(), date.getMonth(), 1);
+    }
+
+    function renderToday(container) {
+      if (!selectedDate) selectedDate = formatDateISO(new Date());
+      if (!calendarViewDate) calendarViewDate = startOfMonth(parseDateISO(selectedDate));
+
+      var todayISO = formatDateISO(new Date());
+      var dayKey = dayKeyFromDate(parseDateISO(selectedDate));
+      var routine = getRoutine();
+      var dayPlan = routine[dayKey];
+
+      var existing = getSessionByDate(selectedDate);
+      var lastSession = getLastSessionForDayKey(dayKey, selectedDate);
+
+      currentSession = existing || { id: selectedDate, date: selectedDate, dayKey: dayKey, entries: [] };
+
+      var topBarHtml =
+        '<div class="date-bar">' +
+          '<input type="date" id="date-picker" class="date-input" value="' + selectedDate + '" />' +
+          '<button type="button" class="btn-secondary" id="today-btn"' + (selectedDate === todayISO ? ' disabled' : '') + '>Hoy</button>' +
+          '<button type="button" class="btn-secondary" id="calendar-toggle-btn">📅</button>' +
+        '</div>' +
+        '<div id="calendar-container" class="calendar-container" style="display:' + (calendarOpen ? 'block' : 'none') + '"></div>';
+
+      if (!dayPlan || dayPlan.rest || dayPlan.exercises.length === 0) {
+        container.innerHTML =
+          topBarHtml +
+          '<div class="today-header"><h2>' + formatDateHuman(selectedDate) + '</h2></div>' +
+          '<div class="rest-card">' +
+            '<p class="rest-emoji">💤</p>' +
+            '<p>' + (dayPlan && dayPlan.rest ? 'Descanso.' : 'No hay ejercicios configurados para este día.') + '</p>' +
+            '<p class="rest-hint">Puedes editar los días de tu rutina en la pestaña "Rutina".</p>' +
+          '</div>';
+        bindTopBar(container);
+        return;
+      }
+
+      var entriesByExerciseId = {};
+      currentSession.entries.forEach(function (e) { entriesByExerciseId[e.exerciseId] = e; });
+      var lastEntriesByExerciseId = {};
+      (lastSession ? lastSession.entries : []).forEach(function (e) { lastEntriesByExerciseId[e.exerciseId] = e; });
+
+      var cardsHtml = dayPlan.exercises.map(function (exercise) {
+        var entry = entriesByExerciseId[exercise.id];
+        var lastEntry = lastEntriesByExerciseId[exercise.id];
+        var rows = [];
+        for (var i = 0; i < exercise.sets; i++) {
+          var savedSet = entry && entry.sets[i];
+          var lastSet = lastEntry && lastEntry.sets[i];
+          var weightVal = savedSet ? savedSet.weight : '';
+          var repsVal = savedSet ? savedSet.reps : '';
+          var refText = lastSet && (lastSet.weight !== '' || lastSet.reps !== '')
+            ? 'Última vez: ' + (lastSet.weight || '–') + ' kg × ' + (lastSet.reps || '–')
+            : 'Sin referencia previa';
+          rows.push(
+            '<div class="set-row" data-exercise="' + exercise.id + '" data-set="' + i + '">' +
+              '<span class="set-num">' + (i + 1) + '</span>' +
+              '<input type="number" inputmode="decimal" class="input-weight" placeholder="' + (lastSet && lastSet.weight !== '' ? lastSet.weight : 'kg') + '" value="' + weightVal + '" step="0.5" min="0" />' +
+              '<span class="set-x">×</span>' +
+              '<input type="number" inputmode="numeric" class="input-reps" placeholder="' + (lastSet && lastSet.reps !== '' ? lastSet.reps : 'reps') + '" value="' + repsVal + '" min="0" />' +
+              '<span class="set-ref">' + refText + '</span>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="exercise-card">' +
+            '<div class="exercise-head">' +
+              '<div>' +
+                '<h3>' + escapeHtml(exercise.name) + '</h3>' +
+                (exercise.muscle ? '<span class="exercise-muscle">' + escapeHtml(exercise.muscle) + '</span>' : '') +
+              '</div>' +
+              '<span class="exercise-target">' + exercise.sets + ' series · ' + escapeHtml(exercise.reps) + ' reps</span>' +
+            '</div>' +
+            '<div class="sets-list">' + rows.join('') + '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      container.innerHTML =
+        topBarHtml +
+        '<div class="today-header">' +
+          '<h2>' + formatDateHuman(selectedDate) + '</h2>' +
+          (dayPlan.title ? '<p class="today-subtitle">' + escapeHtml(dayPlan.title) + '</p>' : '') +
+          '<span class="save-indicator" id="save-indicator"></span>' +
+        '</div>' +
+        '<div id="exercise-cards">' + cardsHtml + '</div>' +
+        '<button type="button" class="btn-secondary" id="clear-day-btn">Vaciar el registro de este día</button>';
+
+      bindTopBar(container);
+
+      container.querySelectorAll('.set-row input').forEach(function (input) {
+        input.addEventListener('input', onInputChange);
+      });
+
+      var clearBtn = container.querySelector('#clear-day-btn');
+      armConfirm(clearBtn, '¿Seguro? Toca otra vez', function () {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        deleteSession(selectedDate);
+        renderToday(container);
+      });
+
+      buildEntriesFromDom(dayPlan);
+    }
+
+    function bindTopBar(container) {
+      var dateInput = container.querySelector('#date-picker');
+      dateInput.addEventListener('change', function () {
+        if (!dateInput.value) return;
+        flushPendingToday();
+        selectedDate = dateInput.value;
+        calendarViewDate = startOfMonth(parseDateISO(selectedDate));
+        renderToday(container);
+      });
+
+      var todayBtn = container.querySelector('#today-btn');
+      todayBtn.addEventListener('click', function () {
+        flushPendingToday();
+        selectedDate = formatDateISO(new Date());
+        calendarViewDate = startOfMonth(parseDateISO(selectedDate));
+        renderToday(container);
+      });
+
+      var calToggleBtn = container.querySelector('#calendar-toggle-btn');
+      calToggleBtn.addEventListener('click', function () {
+        flushPendingToday();
+        calendarOpen = !calendarOpen;
+        renderToday(container);
+      });
+
+      var calContainer = container.querySelector('#calendar-container');
+      if (calendarOpen && calContainer) {
+        bindCalendar(calContainer, calendarViewDate, selectedDate, {
+          onSelectDate: function (dateStr) {
+            flushPendingToday();
+            selectedDate = dateStr;
+            calendarViewDate = startOfMonth(parseDateISO(dateStr));
+            calendarOpen = false;
+            renderToday(container);
+          },
+          onMonthChange: function (newViewDate) {
+            flushPendingToday();
+            calendarViewDate = newViewDate;
+            renderToday(container);
+          },
+        });
+      }
+    }
+
+    function buildEntriesFromDom(dayPlan) {
+      currentSession.entries = dayPlan.exercises.map(function (exercise) {
+        var sets = [];
+        for (var i = 0; i < exercise.sets; i++) {
+          var row = document.querySelector('.set-row[data-exercise="' + exercise.id + '"][data-set="' + i + '"]');
+          var weight = row ? row.querySelector('.input-weight').value : '';
+          var reps = row ? row.querySelector('.input-reps').value : '';
+          sets.push({ weight: weight, reps: reps });
+        }
+        return { exerciseId: exercise.id, exerciseName: exercise.name, sets: sets };
+      });
+    }
+
+    function onInputChange(e) {
+      var row = e.target.closest('.set-row');
+      var exerciseId = row.dataset.exercise;
+      var setIdx = Number(row.dataset.set);
+      var weight = row.querySelector('.input-weight').value;
+      var reps = row.querySelector('.input-reps').value;
+
+      var entry = currentSession.entries.filter(function (en) { return en.exerciseId === exerciseId; })[0];
+      if (!entry) {
+        entry = { exerciseId: exerciseId, exerciseName: '', sets: [] };
+        currentSession.entries.push(entry);
+      }
+      entry.sets[setIdx] = { weight: weight, reps: reps };
+
+      scheduleSave();
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        upsertSession(currentSession);
+        flashSaved();
+      }, 400);
+    }
+
+    function flashSaved() {
+      var indicator = document.getElementById('save-indicator');
+      if (!indicator) return;
+      indicator.textContent = 'Guardado ✓';
+      indicator.classList.add('visible');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { indicator.classList.remove('visible'); }, 1500);
+    }
+
+    return { renderToday: renderToday, flushPendingToday: flushPendingToday };
+  })();
+
+  // ---------------------------------------------------------------------
+  // routine
+  // ---------------------------------------------------------------------
+  Modules.routine = (function () {
+    var getRoutine = Modules.storage.getRoutine;
+    var saveRoutine = Modules.storage.saveRoutine;
+    var DAY_KEYS = Modules.utils.DAY_KEYS;
+    var DAY_LABELS = Modules.utils.DAY_LABELS;
+    var uid = Modules.utils.uid;
+    var escapeHtml = Modules.utils.escapeHtml;
+
+    var routine = null;
+    var saveTimer = null;
+
+    function flushPendingRoutine() {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        if (routine) saveRoutine(routine);
+      }
+    }
+
+    function renderRoutine(container) {
+      routine = getRoutine();
+      container.innerHTML =
+        '<div class="routine-header"><h2>Tu rutina semanal</h2><span class="save-indicator" id="routine-save-indicator"></span></div>' +
+        '<div id="days-list">' + DAY_KEYS.map(dayCardHtml).join('') + '</div>';
+      container.querySelectorAll('.day-card').forEach(function (card) { bindDayCard(card); });
+    }
+
+    function dayCardHtml(dayKey) {
+      var day = routine[dayKey];
+      return (
+        '<div class="day-card" data-day="' + dayKey + '">' +
+          '<div class="day-card-head">' +
+            '<h3>' + DAY_LABELS[dayKey] + '</h3>' +
+            '<label class="rest-toggle"><input type="checkbox" class="rest-checkbox"' + (day.rest ? ' checked' : '') + ' /> Descanso</label>' +
+          '</div>' +
+          '<input type="text" class="day-title-input" placeholder="Título del día (opcional, ej. Empuje)" value="' + escapeHtml(day.title) + '"' + (day.rest ? ' disabled' : '') + ' />' +
+          '<div class="exercises-list"' + (day.rest ? ' style="display:none"' : '') + '>' +
+            day.exercises.map(function (ex) { return exerciseRowHtml(ex); }).join('') +
+          '</div>' +
+          '<button type="button" class="btn-add-exercise"' + (day.rest ? ' style="display:none"' : '') + '>+ Añadir ejercicio</button>' +
+        '</div>'
+      );
+    }
+
+    function exerciseRowHtml(exItem) {
+      return (
+        '<div class="exercise-row" data-id="' + exItem.id + '">' +
+          '<input type="text" class="ex-name" placeholder="Nombre del ejercicio" value="' + escapeHtml(exItem.name) + '" />' +
+          '<input type="text" class="ex-muscle" placeholder="Músculo (opcional)" value="' + escapeHtml(exItem.muscle || '') + '" />' +
+          '<input type="number" class="ex-sets" placeholder="Series" min="1" value="' + exItem.sets + '" />' +
+          '<input type="text" class="ex-reps" placeholder="Reps (ej. 8-12)" value="' + escapeHtml(exItem.reps) + '" />' +
+          '<button type="button" class="btn-remove-exercise" title="Eliminar ejercicio">✕</button>' +
+        '</div>'
+      );
+    }
+
+    function bindDayCard(card) {
+      var dayKey = card.dataset.day;
+
+      var restCheckbox = card.querySelector('.rest-checkbox');
+      restCheckbox.addEventListener('change', function () {
+        routine[dayKey].rest = restCheckbox.checked;
+        var titleInput = card.querySelector('.day-title-input');
+        var exList = card.querySelector('.exercises-list');
+        var addBtn = card.querySelector('.btn-add-exercise');
+        titleInput.disabled = restCheckbox.checked;
+        exList.style.display = restCheckbox.checked ? 'none' : '';
+        addBtn.style.display = restCheckbox.checked ? 'none' : '';
+        scheduleSave();
+      });
+
+      var titleInput = card.querySelector('.day-title-input');
+      titleInput.addEventListener('input', function () {
+        routine[dayKey].title = titleInput.value;
+        scheduleSave();
+      });
+
+      card.querySelectorAll('.exercise-row').forEach(function (row) { bindExerciseRow(row, dayKey); });
+
+      var addBtn = card.querySelector('.btn-add-exercise');
+      addBtn.addEventListener('click', function () {
+        var newEx = { id: uid(), name: '', muscle: '', sets: 3, reps: '' };
+        routine[dayKey].exercises.push(newEx);
+        scheduleSave();
+        var list = card.querySelector('.exercises-list');
+        var wrapper = document.createElement('div');
+        wrapper.innerHTML = exerciseRowHtml(newEx);
+        var row = wrapper.firstElementChild;
+        list.appendChild(row);
+        bindExerciseRow(row, dayKey);
+        row.querySelector('.ex-name').focus();
+      });
+    }
+
+    function bindExerciseRow(row, dayKey) {
+      var id = row.dataset.id;
+      var getExercise = function () { return routine[dayKey].exercises.filter(function (e) { return e.id === id; })[0]; };
+
+      row.querySelector('.ex-name').addEventListener('input', function (e) { getExercise().name = e.target.value; scheduleSave(); });
+      row.querySelector('.ex-muscle').addEventListener('input', function (e) { getExercise().muscle = e.target.value; scheduleSave(); });
+      row.querySelector('.ex-sets').addEventListener('input', function (e) { getExercise().sets = Math.max(1, Number(e.target.value) || 1); scheduleSave(); });
+      row.querySelector('.ex-reps').addEventListener('input', function (e) { getExercise().reps = e.target.value; scheduleSave(); });
+      row.querySelector('.btn-remove-exercise').addEventListener('click', function () {
+        routine[dayKey].exercises = routine[dayKey].exercises.filter(function (e) { return e.id !== id; });
+        row.remove();
+        scheduleSave();
+      });
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        saveRoutine(routine);
+        flashSaved();
+      }, 300);
+    }
+
+    function flashSaved() {
+      var indicator = document.getElementById('routine-save-indicator');
+      if (!indicator) return;
+      indicator.textContent = 'Guardado ✓';
+      indicator.classList.add('visible');
+      setTimeout(function () { indicator.classList.remove('visible'); }, 1500);
+    }
+
+    return { renderRoutine: renderRoutine, flushPendingRoutine: flushPendingRoutine };
+  })();
+
+  // ---------------------------------------------------------------------
+  // history
+  // ---------------------------------------------------------------------
+  Modules.history = (function () {
+    var getSessions = Modules.storage.getSessions;
+    var deleteSession = Modules.storage.deleteSession;
+    var sessionHasData = Modules.storage.sessionHasData;
+    var DAY_LABELS = Modules.utils.DAY_LABELS;
+    var formatDateHuman = Modules.utils.formatDateHuman;
+    var escapeHtml = Modules.utils.escapeHtml;
+    var armConfirm = Modules.ui.armConfirm;
+
+    function renderHistory(container) {
+      var sessions = getSessions().filter(sessionHasData).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+
+      if (sessions.length === 0) {
+        container.innerHTML =
+          '<div class="history-header"><h2>Historial</h2></div>' +
+          '<div class="empty-state"><p>Todavía no has registrado ninguna sesión.</p></div>';
+        return;
+      }
+
+      container.innerHTML =
+        '<div class="history-header"><h2>Historial</h2></div>' +
+        '<div id="history-list">' + sessions.map(sessionCardHtml).join('') + '</div>';
+
+      container.querySelectorAll('.history-card').forEach(function (card) {
+        card.querySelector('.history-card-head').addEventListener('click', function () {
+          card.classList.toggle('open');
+        });
+        var delBtn = card.querySelector('.btn-delete-session');
+        armConfirm(delBtn, '❗', function () {
+          deleteSession(card.dataset.date);
+          renderHistory(container);
+        });
+        delBtn.addEventListener('click', function (e) { e.stopPropagation(); });
+      });
+    }
+
+    function sessionCardHtml(session) {
+      var entriesWithData = session.entries.filter(function (e) {
+        return e.sets.some(function (s) { return s.weight !== '' || s.reps !== ''; });
+      });
+      return (
+        '<div class="history-card" data-date="' + session.date + '">' +
+          '<div class="history-card-head">' +
+            '<div><strong>' + formatDateHuman(session.date) + '</strong>' +
+              '<span class="history-day-badge">' + (DAY_LABELS[session.dayKey] || '') + '</span></div>' +
+            '<button type="button" class="btn-delete-session" title="Eliminar">🗑</button>' +
+          '</div>' +
+          '<div class="history-card-body">' +
+            entriesWithData.map(function (e) {
+              return (
+                '<div class="history-exercise">' +
+                  '<span class="history-exercise-name">' + escapeHtml(e.exerciseName) + '</span>' +
+                  '<span class="history-sets">' +
+                    e.sets.filter(function (s) { return s.weight !== '' || s.reps !== ''; })
+                      .map(function (s) { return (s.weight || '–') + 'kg×' + (s.reps || '–'); })
+                      .join(' · ') +
+                  '</span>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    return { renderHistory: renderHistory };
+  })();
+
+  // ---------------------------------------------------------------------
+  // settings (export/import adapted to the artifact sandbox: no file
+  // downloads or file pickers — copy/paste a JSON backup instead)
+  // ---------------------------------------------------------------------
+  Modules.settings = (function () {
+    var exportData = Modules.storage.exportData;
+    var importData = Modules.storage.importData;
+    var resetAllData = Modules.storage.resetAllData;
+    var armConfirm = Modules.ui.armConfirm;
+    var toast = Modules.ui.toast;
+
+    function renderSettings(container) {
+      container.innerHTML =
+        '<div class="settings-header"><h2>Ajustes</h2></div>' +
+        '<div class="settings-section">' +
+          '<h3>Copia de seguridad</h3>' +
+          '<p class="settings-hint">Los datos se guardan en este navegador. Genera una copia de vez en cuando y guárdala (Notas, email...) por si necesitas restaurarla.</p>' +
+          '<div class="settings-actions"><button type="button" class="btn-secondary" id="export-btn">Generar copia</button></div>' +
+          '<textarea id="backup-output" class="backup-textarea" rows="6" readonly style="display:none"></textarea>' +
+        '</div>' +
+        '<div class="settings-section">' +
+          '<h3>Restaurar copia</h3>' +
+          '<p class="settings-hint">Pega aquí una copia generada antes y pulsa «Importar».</p>' +
+          '<textarea id="import-input" class="backup-textarea" rows="6" placeholder="Pega aquí el backup..."></textarea>' +
+          '<div class="settings-actions"><button type="button" class="btn-secondary" id="import-btn">Importar</button></div>' +
+        '</div>' +
+        '<div class="settings-section">' +
+          '<h3>Zona de peligro</h3>' +
+          '<button type="button" class="btn-danger" id="reset-btn">Borrar todos los datos</button>' +
+        '</div>';
+
+      container.querySelector('#export-btn').addEventListener('click', function () {
+        var json = exportData();
+        var output = container.querySelector('#backup-output');
+        output.style.display = 'block';
+        output.value = json;
+        output.focus();
+        output.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(json).then(function () {
+            toast('Copiado al portapapeles');
+          }).catch(function () { /* selección manual sigue disponible */ });
+        }
+      });
+
+      container.querySelector('#import-btn').addEventListener('click', function () {
+        var text = container.querySelector('#import-input').value.trim();
+        if (!text) return;
+        try {
+          importData(text);
+          toast('Datos importados. Recargando…');
+          setTimeout(function () { location.hash = '#hoy'; location.reload(); }, 900);
+        } catch (err) {
+          toast('El texto pegado no es un backup válido');
+        }
+      });
+
+      armConfirm(container.querySelector('#reset-btn'), '¿Seguro? Toca otra vez para borrar todo', function () {
+        resetAllData();
+        location.reload();
+      });
+    }
+
+    return { renderSettings: renderSettings };
+  })();
+
+  // ---------------------------------------------------------------------
+  // app (tab navigation)
+  // ---------------------------------------------------------------------
+  Modules.app = (function () {
+    var renderToday = Modules.today.renderToday;
+    var flushPendingToday = Modules.today.flushPendingToday;
+    var renderRoutine = Modules.routine.renderRoutine;
+    var flushPendingRoutine = Modules.routine.flushPendingRoutine;
+    var renderHistory = Modules.history.renderHistory;
+    var renderSettings = Modules.settings.renderSettings;
+
+    var TABS = {
+      hoy: { label: 'Hoy', render: renderToday, flush: flushPendingToday },
+      rutina: { label: 'Rutina', render: renderRoutine, flush: flushPendingRoutine },
+      historial: { label: 'Historial', render: renderHistory },
+      ajustes: { label: 'Ajustes', render: renderSettings },
+    };
+
+    var appEl = document.getElementById('app');
+    var navEl = document.getElementById('bottom-nav');
+    var activeTabKey = null;
+
+    function currentTab() {
+      var hash = location.hash.replace('#', '');
+      return TABS[hash] ? hash : 'hoy';
+    }
+    function flushActiveTab() {
+      if (activeTabKey && TABS[activeTabKey].flush) TABS[activeTabKey].flush();
+    }
+    function renderNav() {
+      navEl.innerHTML = Object.keys(TABS).map(function (key) {
+        var tab = TABS[key];
+        return '<a href="#' + key + '" class="nav-item ' + (key === currentTab() ? 'active' : '') + '" data-key="' + key + '"><span>' + tab.label + '</span></a>';
+      }).join('');
+    }
+    function renderCurrentTab() {
+      flushActiveTab();
+      var key = currentTab();
+      activeTabKey = key;
+      renderNav();
+      appEl.innerHTML = '';
+      TABS[key].render(appEl);
+    }
+
+    function boot() {
+      if (!location.hash) location.hash = '#hoy';
+      renderCurrentTab();
+    }
+
+    window.addEventListener('hashchange', renderCurrentTab);
+    window.addEventListener('beforeunload', flushActiveTab);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+
+    return {};
+  })();
+})();
+</script>
+</body>
+</html>
