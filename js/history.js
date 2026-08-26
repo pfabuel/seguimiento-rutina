@@ -62,6 +62,7 @@ function sessionCardHtml(session) {
                 .join(' · ')}
             </span>
           </div>
+          ${e.notes ? `<div class="history-note">📝 ${escapeHtml(e.notes)}</div>` : ''}
         `
           )
           .join('')}

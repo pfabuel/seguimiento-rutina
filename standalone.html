@@ -332,6 +332,137 @@ body {
   margin-bottom: 2px;
 }
 
+/* Notes */
+.notes-wrap {
+  margin-top: 8px;
+}
+
+.notes-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.notes-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Progress chart */
+.chart-toggle-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 1px dashed var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chart-container {
+  margin-top: 8px;
+}
+
+.chart-empty {
+  color: var(--text-dim);
+  font-size: 12px;
+  text-align: center;
+  padding: 16px 8px;
+  margin: 0;
+}
+
+.chart-toggle-metric {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.chart-metric-btn {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.chart-metric-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.chart-plot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 320 / 150;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.chart-baseline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.chart-x-label, .chart-y-label {
+  fill: var(--text-dim);
+  font-size: 8px;
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, -135%);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .btn-secondary {
   display: inline-block;
   background: var(--surface-2);
@@ -490,6 +621,14 @@ body {
 .history-sets {
   color: var(--text-dim);
   text-align: right;
+}
+
+.history-note {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-style: italic;
+  padding: 4px 0 6px;
+  border-top: 1px solid var(--border);
 }
 
 .empty-state {
@@ -910,6 +1049,150 @@ body {
   })();
 
   // ---------------------------------------------------------------------
+  // chart (progreso por ejercicio: peso máximo / volumen a lo largo del
+  // tiempo, sin dependencias externas)
+  // ---------------------------------------------------------------------
+  Modules.chart = (function () {
+    var getSessions = Modules.storage.getSessions;
+
+    function collectExercisePoints(exerciseId) {
+      var points = [];
+      getSessions().forEach(function (session) {
+        var entry = session.entries.filter(function (e) { return e.exerciseId === exerciseId; })[0];
+        if (!entry) return;
+        var maxWeight = null, maxReps = null, volume = 0;
+        entry.sets.forEach(function (s) {
+          var w = parseFloat(s.weight);
+          var r = parseInt(s.reps, 10);
+          if (!isNaN(w) && !isNaN(r) && w > 0) {
+            volume += w * r;
+            if (maxWeight === null || w > maxWeight || (w === maxWeight && r > maxReps)) {
+              maxWeight = w;
+              maxReps = r;
+            }
+          }
+        });
+        if (maxWeight !== null) {
+          points.push({ date: session.date, weight: maxWeight, reps: maxReps, volume: volume });
+        }
+      });
+      points.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      return points;
+    }
+
+    function formatMetricValue(v, metric) {
+      var rounded = Math.round(v * 10) / 10;
+      return metric === 'volume' ? (Math.round(rounded) + ' kg') : (rounded + ' kg');
+    }
+
+    function buildSvg(points, metric) {
+      var width = 320, height = 150;
+      var padL = 38, padR = 10, padT = 16, padB = 24;
+      var plotW = width - padL - padR;
+      var plotH = height - padT - padB;
+
+      var values = points.map(function (p) { return metric === 'volume' ? p.volume : p.weight; });
+      var rawMin = Math.min.apply(null, values);
+      var rawMax = Math.max.apply(null, values);
+      var minV = rawMin, maxV = rawMax;
+      if (minV === maxV) {
+        minV -= 1; maxV += 1;
+      } else {
+        var pad = (maxV - minV) * 0.15;
+        minV -= pad; maxV += pad;
+      }
+
+      function xFor(i) { return points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW; }
+      function yFor(v) { return padT + plotH - ((v - minV) / (maxV - minV)) * plotH; }
+
+      var linePath = points.map(function (p, i) {
+        var v = metric === 'volume' ? p.volume : p.weight;
+        return (i === 0 ? 'M' : 'L') + xFor(i).toFixed(1) + ',' + yFor(v).toFixed(1);
+      }).join(' ');
+
+      var labelEvery = Math.max(1, Math.ceil(points.length / 5));
+      var xLabels = points.map(function (p, i) {
+        if (i % labelEvery !== 0 && i !== points.length - 1) return '';
+        var parts = p.date.split('-');
+        return '<text x="' + xFor(i).toFixed(1) + '" y="' + (height - 6) + '" class="chart-x-label" text-anchor="middle">' + parts[2] + '/' + parts[1] + '</text>';
+      }).join('');
+
+      var dots = points.map(function (p, i) {
+        var v = metric === 'volume' ? p.volume : p.weight;
+        return '<circle class="chart-dot" cx="' + xFor(i).toFixed(1) + '" cy="' + yFor(v).toFixed(1) + '" r="4" data-idx="' + i + '"></circle>';
+      }).join('');
+
+      var baselineY = padT + plotH;
+
+      return (
+        '<svg viewBox="0 0 ' + width + ' ' + height + '" class="chart-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Evolución">' +
+          '<line x1="' + padL + '" y1="' + baselineY + '" x2="' + (width - padR) + '" y2="' + baselineY + '" class="chart-baseline" />' +
+          '<text x="2" y="' + (padT + 4) + '" class="chart-y-label">' + formatMetricValue(rawMax, metric) + '</text>' +
+          '<text x="2" y="' + baselineY + '" class="chart-y-label">' + formatMetricValue(rawMin, metric) + '</text>' +
+          '<path d="' + linePath + '" class="chart-line"></path>' +
+          dots +
+          xLabels +
+        '</svg>'
+      );
+    }
+
+    function render(container, exerciseId) {
+      var points = collectExercisePoints(exerciseId);
+      var metric = container.dataset.metric || 'weight';
+      container.dataset.metric = metric;
+
+      if (points.length < 2) {
+        container.innerHTML = '<p class="chart-empty">Necesitas al menos 2 sesiones registradas de este ejercicio para ver la evolución.</p>';
+        return;
+      }
+
+      container.innerHTML =
+        '<div class="chart-toggle-metric">' +
+          '<button type="button" class="chart-metric-btn' + (metric === 'weight' ? ' active' : '') + '" data-metric="weight">Peso máximo</button>' +
+          '<button type="button" class="chart-metric-btn' + (metric === 'volume' ? ' active' : '') + '" data-metric="volume">Volumen</button>' +
+        '</div>' +
+        '<div class="chart-plot">' + buildSvg(points, metric) + '<div class="chart-tooltip" style="display:none"></div></div>';
+
+      container.querySelectorAll('.chart-metric-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          container.dataset.metric = btn.dataset.metric;
+          render(container, exerciseId);
+        });
+      });
+
+      bindTooltips(container, points, metric);
+    }
+
+    function bindTooltips(container, points, metric) {
+      var svg = container.querySelector('.chart-svg');
+      var tooltip = container.querySelector('.chart-tooltip');
+      var viewBox = svg.viewBox.baseVal;
+      svg.querySelectorAll('.chart-dot').forEach(function (dot) {
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var idx = Number(dot.dataset.idx);
+          var p = points[idx];
+          var cx = parseFloat(dot.getAttribute('cx'));
+          var cy = parseFloat(dot.getAttribute('cy'));
+          var leftPct = (cx / viewBox.width) * 100;
+          var topPct = (cy / viewBox.height) * 100;
+          var parts = p.date.split('-');
+          var valueText = metric === 'volume' ? (Math.round(p.volume) + ' kg vol.') : (p.weight + ' kg × ' + p.reps);
+          tooltip.textContent = parts[2] + '/' + parts[1] + ': ' + valueText;
+          tooltip.style.left = leftPct + '%';
+          tooltip.style.top = topPct + '%';
+          tooltip.style.display = 'block';
+        });
+      });
+      container.addEventListener('click', function (e) {
+        if (!e.target.classList.contains('chart-dot')) tooltip.style.display = 'none';
+      });
+    }
+
+    return { render: render };
+  })();
+
+  // ---------------------------------------------------------------------
   // today
   // ---------------------------------------------------------------------
   Modules.today = (function () {
@@ -924,6 +1207,7 @@ body {
     var parseDateISO = Modules.utils.parseDateISO;
     var escapeHtml = Modules.utils.escapeHtml;
     var bindCalendar = Modules.calendar.bindCalendar;
+    var renderExerciseChart = Modules.chart.render;
     var armConfirm = Modules.ui.armConfirm;
 
     var saveTimer = null;
@@ -1008,6 +1292,7 @@ body {
             '</div>'
           );
         }
+        var notesVal = entry ? (entry.notes || '') : '';
         return (
           '<div class="exercise-card">' +
             '<div class="exercise-head">' +
@@ -1018,6 +1303,12 @@ body {
               '<span class="exercise-target">' + exercise.sets + ' series · ' + escapeHtml(exercise.reps) + ' reps</span>' +
             '</div>' +
             '<div class="sets-list">' + rows.join('') + '</div>' +
+            '<div class="notes-wrap">' +
+              '<label class="notes-label">Notas</label>' +
+              '<textarea class="notes-input" data-exercise="' + exercise.id + '" rows="2" placeholder="Fallo técnico, sensaciones, subir peso...">' + escapeHtml(notesVal) + '</textarea>' +
+            '</div>' +
+            '<button type="button" class="chart-toggle-btn" data-exercise="' + exercise.id + '">📈 Ver progreso</button>' +
+            '<div class="chart-container" data-exercise="' + exercise.id + '" style="display:none"></div>' +
           '</div>'
         );
       }).join('');
@@ -1036,6 +1327,14 @@ body {
 
       container.querySelectorAll('.set-row input').forEach(function (input) {
         input.addEventListener('input', onInputChange);
+      });
+
+      container.querySelectorAll('.notes-input').forEach(function (textarea) {
+        textarea.addEventListener('input', onNotesChange);
+      });
+
+      container.querySelectorAll('.chart-toggle-btn').forEach(function (btn) {
+        btn.addEventListener('click', onChartToggleClick);
       });
 
       var clearBtn = container.querySelector('#clear-day-btn');
@@ -1102,8 +1401,19 @@ body {
           var reps = row ? row.querySelector('.input-reps').value : '';
           sets.push({ weight: weight, reps: reps });
         }
-        return { exerciseId: exercise.id, exerciseName: exercise.name, sets: sets };
+        var notesEl = document.querySelector('.notes-input[data-exercise="' + exercise.id + '"]');
+        var notes = notesEl ? notesEl.value : '';
+        return { exerciseId: exercise.id, exerciseName: exercise.name, sets: sets, notes: notes };
       });
+    }
+
+    function findOrCreateEntry(exerciseId) {
+      var entry = currentSession.entries.filter(function (en) { return en.exerciseId === exerciseId; })[0];
+      if (!entry) {
+        entry = { exerciseId: exerciseId, exerciseName: '', sets: [], notes: '' };
+        currentSession.entries.push(entry);
+      }
+      return entry;
     }
 
     function onInputChange(e) {
@@ -1113,14 +1423,31 @@ body {
       var weight = row.querySelector('.input-weight').value;
       var reps = row.querySelector('.input-reps').value;
 
-      var entry = currentSession.entries.filter(function (en) { return en.exerciseId === exerciseId; })[0];
-      if (!entry) {
-        entry = { exerciseId: exerciseId, exerciseName: '', sets: [] };
-        currentSession.entries.push(entry);
-      }
+      var entry = findOrCreateEntry(exerciseId);
       entry.sets[setIdx] = { weight: weight, reps: reps };
 
       scheduleSave();
+    }
+
+    function onNotesChange(e) {
+      var exerciseId = e.target.dataset.exercise;
+      var entry = findOrCreateEntry(exerciseId);
+      entry.notes = e.target.value;
+      scheduleSave();
+    }
+
+    function onChartToggleClick(e) {
+      var exerciseId = e.target.dataset.exercise;
+      var chartContainer = document.querySelector('.chart-container[data-exercise="' + exerciseId + '"]');
+      var isOpen = chartContainer.style.display !== 'none';
+      if (isOpen) {
+        chartContainer.style.display = 'none';
+        e.target.textContent = '📈 Ver progreso';
+      } else {
+        chartContainer.style.display = 'block';
+        e.target.textContent = '📉 Ocultar progreso';
+        renderExerciseChart(chartContainer, exerciseId);
+      }
     }
 
     function scheduleSave() {
@@ -1334,7 +1661,8 @@ body {
                       .map(function (s) { return (s.weight || '–') + 'kg×' + (s.reps || '–'); })
                       .join(' · ') +
                   '</span>' +
-                '</div>'
+                '</div>' +
+                (e.notes ? '<div class="history-note">📝 ' + escapeHtml(e.notes) + '</div>' : '')
               );
             }).join('') +
           '</div>' +

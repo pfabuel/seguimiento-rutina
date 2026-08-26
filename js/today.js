@@ -7,6 +7,7 @@ import {
 } from './storage.js';
 import { dayKeyFromDate, formatDateISO, formatDateHuman, parseDateISO, escapeHtml } from './utils.js';
 import { bindCalendar } from './calendar.js';
+import { renderExerciseChart } from './chart.js';
 
 let saveTimer = null;
 let currentSession = null;
@@ -114,6 +115,7 @@ export function renderToday(container) {
           </div>
         `);
       }
+      const notesVal = entry ? entry.notes || '' : '';
       return `
         <div class="exercise-card">
           <div class="exercise-head">
@@ -124,6 +126,12 @@ export function renderToday(container) {
             <span class="exercise-target">${exercise.sets} series · ${escapeHtml(exercise.reps)} reps</span>
           </div>
           <div class="sets-list">${rows.join('')}</div>
+          <div class="notes-wrap">
+            <label class="notes-label">Notas</label>
+            <textarea class="notes-input" data-exercise="${exercise.id}" rows="2" placeholder="Fallo técnico, sensaciones, subir peso...">${escapeHtml(notesVal)}</textarea>
+          </div>
+          <button type="button" class="chart-toggle-btn" data-exercise="${exercise.id}">📈 Ver progreso</button>
+          <div class="chart-container" data-exercise="${exercise.id}" style="display:none"></div>
         </div>
       `;
     })
@@ -144,6 +152,14 @@ export function renderToday(container) {
 
   container.querySelectorAll('.set-row input').forEach((input) => {
     input.addEventListener('input', onInputChange);
+  });
+
+  container.querySelectorAll('.notes-input').forEach((textarea) => {
+    textarea.addEventListener('input', onNotesChange);
+  });
+
+  container.querySelectorAll('.chart-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', onChartToggleClick);
   });
 
   const clearBtn = container.querySelector('#clear-day-btn');
@@ -215,8 +231,19 @@ function buildEntriesFromDom(dayPlan) {
       const reps = row ? row.querySelector('.input-reps').value : '';
       sets.push({ weight, reps });
     }
-    return { exerciseId: exercise.id, exerciseName: exercise.name, sets };
+    const notesEl = document.querySelector(`.notes-input[data-exercise="${exercise.id}"]`);
+    const notes = notesEl ? notesEl.value : '';
+    return { exerciseId: exercise.id, exerciseName: exercise.name, sets, notes };
   });
+}
+
+function findOrCreateEntry(exerciseId) {
+  let entry = currentSession.entries.find((en) => en.exerciseId === exerciseId);
+  if (!entry) {
+    entry = { exerciseId, exerciseName: '', sets: [], notes: '' };
+    currentSession.entries.push(entry);
+  }
+  return entry;
 }
 
 function onInputChange(e) {
@@ -226,14 +253,31 @@ function onInputChange(e) {
   const weight = row.querySelector('.input-weight').value;
   const reps = row.querySelector('.input-reps').value;
 
-  let entry = currentSession.entries.find((en) => en.exerciseId === exerciseId);
-  if (!entry) {
-    entry = { exerciseId, exerciseName: '', sets: [] };
-    currentSession.entries.push(entry);
-  }
+  const entry = findOrCreateEntry(exerciseId);
   entry.sets[setIdx] = { weight, reps };
 
   scheduleSave();
+}
+
+function onNotesChange(e) {
+  const exerciseId = e.target.dataset.exercise;
+  const entry = findOrCreateEntry(exerciseId);
+  entry.notes = e.target.value;
+  scheduleSave();
+}
+
+function onChartToggleClick(e) {
+  const exerciseId = e.target.dataset.exercise;
+  const chartContainer = document.querySelector(`.chart-container[data-exercise="${exerciseId}"]`);
+  const isOpen = chartContainer.style.display !== 'none';
+  if (isOpen) {
+    chartContainer.style.display = 'none';
+    e.target.textContent = '📈 Ver progreso';
+  } else {
+    chartContainer.style.display = 'block';
+    e.target.textContent = '📉 Ocultar progreso';
+    renderExerciseChart(chartContainer, exerciseId);
+  }
 }
 
 function scheduleSave() {
