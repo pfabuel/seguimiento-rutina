@@ -3,8 +3,6 @@ package com.genshintracker.ui.planner
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +22,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -154,7 +151,6 @@ fun PlannerScreen(nav: Nav, vm: PlannerViewModel = hiltViewModel()) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TodayCard(ui: PlannerUi) {
     SectionCard("Hoy: ${GameClock.dayName(ui.today)}") {
@@ -162,9 +158,11 @@ private fun TodayCard(ui: PlannerUi) {
         if (ui.today == 7) Text("¡Domingo! Todos los dominios están abiertos.", color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
         Spacer(Modifier.height(8.dp))
         Text("Dominios abiertos hoy (${ui.openDomainsToday.size})", style = MaterialTheme.typography.labelLarge)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            ui.openDomainsToday.forEach { SuggestionChip(onClick = {}, label = { Text(it.substringAfter(": "), style = MaterialTheme.typography.labelSmall) }) }
-        }
+        Text(
+            ui.openDomainsToday.joinToString(" · ") { it.substringAfter(": ") },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

@@ -255,6 +255,7 @@ fun materialWhere(m: Material): String = when (m.kind) {
     MaterialKind.MORA -> "Irrigación de Mora, expediciones, cofres…"
     MaterialKind.EXP_BOOK -> "Irrigación de EXP, expediciones, eventos"
     MaterialKind.WEAPON_ORE -> "Forja con minerales, recompensas"
+    MaterialKind.GEM -> "Jefes de mundo y jefes semanales (se pueden fabricar con el Alquimista)"
     else -> m.sources.firstOrNull() ?: m.typeText
 }
 
