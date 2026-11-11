@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Estrella de cuatro puntas dorada -->
+    <path android:fillColor="#FFE2B04A"
+        android:pathData="M54,22 C56,42 62,48 82,54 C62,60 56,66 54,86 C52,66 46,60 26,54 C46,48 52,42 54,22 Z" />
+    <path android:fillColor="#FFF6E3B4"
+        android:pathData="M54,40 C55,49 57,52 66,54 C57,56 55,59 54,68 C53,59 51,56 42,54 C51,52 53,49 54,40 Z" />
+</vector>

@@ -221,7 +221,16 @@ for (let i = weapons.length - 1; i >= 0; i--) {
 // ---------------------------------------------------------------- materiales
 const EXP_BOOKS = [{ id: 104003, exp: 20000 }, { id: 104002, exp: 5000 }, { id: 104001, exp: 1000 }];
 const WEAPON_ORES = [{ id: 104013, exp: 10000 }, { id: 104012, exp: 2000 }, { id: 104011, exp: 400 }];
-const MASTERLESS_STELLA = gdb.materials('Masterless Stella Fortuna', ES);
+// genshin-db no incluye este objeto (versión 6.0+): se añade a mano.
+const MASTERLESS_STELLA = gdb.materials('Masterless Stella Fortuna', ES) ?? {
+  id: 'masterless-stella',
+  name: 'Estrella Fugaz sin Dueño (Masterless Stella Fortuna)',
+  rarity: 5,
+  typeText: 'Material de nivel de personaje (niveles 95 y 100)',
+  images: {},
+  sources: ['Se obtiene al conseguir constelaciones de más de un personaje que ya está en C6'],
+  manual: true,
+};
 
 const usage = new Map(); // id -> { characters:Set, weapons:Set, kinds:Set }
 const mark = (id, who, kind, isWeapon) => {
@@ -290,7 +299,7 @@ const domainsById = new Map(gdb.domains('names', { ...ALL, ...ES }).map((d) => [
 const KIND_PRIORITY = ['MORA', 'EXP_BOOK', 'WEAPON_ORE', 'CROWN', 'SPECIAL', 'TALENT_BOOK', 'WEAPON_DOMAIN', 'GEM', 'BOSS', 'WEEKLY_BOSS', 'LOCAL_SPECIALTY', 'ELITE', 'COMMON'];
 const materials = [];
 for (const [id, u] of usage) {
-  let m = matById.get(Number(id));
+  let m = id === MASTERLESS_STELLA?.id ? MASTERLESS_STELLA : matById.get(Number(id));
   if (!m) {
     console.warn(`AVISO: el material ${id} (${costNames.get(id)}) no tiene ficha en genshin-db; se usa un registro mínimo.`);
     m = { id, name: costNames.get(id) ?? `Material ${id}`, images: { filename_icon: `UI_ItemIcon_${id}` }, sources: [] };
@@ -387,6 +396,15 @@ const progression = {
     weeklyBoss: 60,
     weeklyBossDiscountedRuns: 3,
     leyLine: 20,
+    // Rendimientos MEDIOS APROXIMADOS por ejecución a Nivel de Mundo 8-9 (orientativos, editables).
+    approxYield: {
+      talentDomainGreenEquivalent: 10.2, // 1 libro morado = 3 azules = 9 verdes
+      weaponDomainGreenEquivalent: 12.5,  // 1 dorado = 3 morados = 9 azules = 27 verdes
+      normalBossMaterials: 2.5,
+      weeklyBossMaterials: 1.5,
+      expPerLeyLine: 95000,
+      moraPerLeyLine: 60000,
+    },
   },
 };
 
