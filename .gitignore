@@ -1,0 +1,15 @@
+# Node
+node_modules/
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+.cxx/
+# Firma (NUNCA subir el keystore ni sus contraseñas)
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,369 @@
+{
+ "_comentario": "Rol habitual de cada personaje (clave = nombre en inglés de genshin-db). Valores: DPS principal, Sub-DPS, Soporte, Curación, Escudo. Lista vacía = pendiente de revisar.",
+ "characters": {
+  "Aino": [],
+  "Albedo": [
+   "Sub-DPS"
+  ],
+  "Alhaitham": [
+   "DPS principal"
+  ],
+  "Aloy": [
+   "DPS principal"
+  ],
+  "Alyosha": [],
+  "Amber": [
+   "Sub-DPS"
+  ],
+  "Arataki Itto": [
+   "DPS principal"
+  ],
+  "Arlecchino": [
+   "DPS principal"
+  ],
+  "Baizhu": [
+   "Curación",
+   "Soporte",
+   "Escudo"
+  ],
+  "Barbara": [
+   "Curación"
+  ],
+  "Beidou": [
+   "Sub-DPS"
+  ],
+  "Bennett": [
+   "Soporte",
+   "Curación"
+  ],
+  "Candace": [
+   "Soporte"
+  ],
+  "Charlotte": [
+   "Curación"
+  ],
+  "Chasca": [
+   "DPS principal"
+  ],
+  "Chevreuse": [
+   "Soporte",
+   "Curación"
+  ],
+  "Chiori": [
+   "Sub-DPS"
+  ],
+  "Chongyun": [
+   "Sub-DPS",
+   "Soporte"
+  ],
+  "Citlali": [
+   "Soporte",
+   "Escudo",
+   "Sub-DPS"
+  ],
+  "Clorinde": [
+   "DPS principal"
+  ],
+  "Collei": [
+   "Sub-DPS"
+  ],
+  "Columbina": [],
+  "Cyno": [
+   "DPS principal"
+  ],
+  "Dahlia": [],
+  "Dehya": [
+   "Sub-DPS",
+   "Soporte"
+  ],
+  "Diluc": [
+   "DPS principal"
+  ],
+  "Diona": [
+   "Escudo",
+   "Curación"
+  ],
+  "Dori": [
+   "Curación",
+   "Soporte"
+  ],
+  "Durin": [],
+  "Emilie": [
+   "Sub-DPS"
+  ],
+  "Escoffier": [
+   "Soporte",
+   "Curación",
+   "Sub-DPS"
+  ],
+  "Eula": [
+   "DPS principal"
+  ],
+  "Faruzan": [
+   "Soporte"
+  ],
+  "Fischl": [
+   "Sub-DPS"
+  ],
+  "Flins": [
+   "DPS principal"
+  ],
+  "Freminet": [
+   "DPS principal"
+  ],
+  "Furina": [
+   "Sub-DPS",
+   "Soporte"
+  ],
+  "Gaming": [
+   "DPS principal"
+  ],
+  "Ganyu": [
+   "DPS principal"
+  ],
+  "Gorou": [
+   "Soporte"
+  ],
+  "Hu Tao": [
+   "DPS principal"
+  ],
+  "Iansan": [
+   "Soporte"
+  ],
+  "Ifa": [
+   "Curación",
+   "Soporte"
+  ],
+  "Illuga": [],
+  "Ineffa": [
+   "Sub-DPS",
+   "Escudo"
+  ],
+  "Jahoda": [],
+  "Jean": [
+   "Curación",
+   "Soporte"
+  ],
+  "Kachina": [
+   "Sub-DPS"
+  ],
+  "Kaedehara Kazuha": [
+   "Soporte"
+  ],
+  "Kaeya": [
+   "Sub-DPS"
+  ],
+  "Kamisato Ayaka": [
+   "DPS principal"
+  ],
+  "Kamisato Ayato": [
+   "DPS principal"
+  ],
+  "Kaveh": [
+   "Sub-DPS"
+  ],
+  "Keqing": [
+   "DPS principal"
+  ],
+  "Kinich": [
+   "DPS principal"
+  ],
+  "Kirara": [
+   "Escudo"
+  ],
+  "Klee": [
+   "DPS principal"
+  ],
+  "Kujou Sara": [
+   "Soporte"
+  ],
+  "Kuki Shinobu": [
+   "Curación",
+   "Sub-DPS"
+  ],
+  "Lan Yan": [
+   "Escudo",
+   "Soporte"
+  ],
+  "Lauma": [
+   "Sub-DPS",
+   "Soporte"
+  ],
+  "Layla": [
+   "Escudo"
+  ],
+  "Linnea": [],
+  "Lisa": [
+   "Sub-DPS"
+  ],
+  "Lohen": [],
+  "Lynette": [
+   "Soporte"
+  ],
+  "Lyney": [
+   "DPS principal"
+  ],
+  "Mavuika": [
+   "DPS principal",
+   "Sub-DPS"
+  ],
+  "Mika": [
+   "Soporte",
+   "Curación"
+  ],
+  "Mitya": [],
+  "Mona": [
+   "Soporte",
+   "Sub-DPS"
+  ],
+  "Mualani": [
+   "DPS principal"
+  ],
+  "Nahida": [
+   "Sub-DPS"
+  ],
+  "Navia": [
+   "DPS principal"
+  ],
+  "Nefer": [
+   "DPS principal"
+  ],
+  "Neuvillette": [
+   "DPS principal"
+  ],
+  "Nicole": [],
+  "Nilou": [
+   "Soporte"
+  ],
+  "Ningguang": [
+   "DPS principal"
+  ],
+  "Noelle": [
+   "DPS principal",
+   "Escudo"
+  ],
+  "Odette": [],
+  "Ororon": [
+   "Sub-DPS"
+  ],
+  "Prune": [],
+  "Qiqi": [
+   "Curación"
+  ],
+  "Raiden Shogun": [
+   "DPS principal",
+   "Sub-DPS"
+  ],
+  "Razor": [
+   "DPS principal"
+  ],
+  "Rosaria": [
+   "Sub-DPS"
+  ],
+  "Sandrone": [],
+  "Sangonomiya Kokomi": [
+   "Curación"
+  ],
+  "Sayu": [
+   "Curación"
+  ],
+  "Sethos": [
+   "DPS principal"
+  ],
+  "Shenhe": [
+   "Soporte"
+  ],
+  "Shikanoin Heizou": [
+   "DPS principal"
+  ],
+  "Sigewinne": [
+   "Curación",
+   "Sub-DPS"
+  ],
+  "Skirk": [
+   "DPS principal"
+  ],
+  "Sucrose": [
+   "Soporte"
+  ],
+  "Tartaglia": [
+   "DPS principal"
+  ],
+  "Thoma": [
+   "Escudo"
+  ],
+  "Tighnari": [
+   "DPS principal"
+  ],
+  "Traveler (Anemo)": [],
+  "Traveler (Cryo)": [],
+  "Traveler (Dendro)": [],
+  "Traveler (Electro)": [],
+  "Traveler (Geo)": [],
+  "Traveler (Hydro)": [],
+  "Traveler (Pyro)": [],
+  "Valeriy": [],
+  "Varesa": [
+   "DPS principal"
+  ],
+  "Varka": [],
+  "Venti": [
+   "Soporte"
+  ],
+  "Vesna": [],
+  "Vodyanitsa": [],
+  "Wanderer": [
+   "DPS principal"
+  ],
+  "Wriothesley": [
+   "DPS principal"
+  ],
+  "Xiangling": [
+   "Sub-DPS"
+  ],
+  "Xianyun": [
+   "Soporte",
+   "Curación"
+  ],
+  "Xiao": [
+   "DPS principal"
+  ],
+  "Xilonen": [
+   "Soporte",
+   "Curación"
+  ],
+  "Xingqiu": [
+   "Sub-DPS"
+  ],
+  "Xinyan": [
+   "Escudo"
+  ],
+  "Yae Miko": [
+   "Sub-DPS"
+  ],
+  "Yanfei": [
+   "DPS principal"
+  ],
+  "Yaoyao": [
+   "Curación"
+  ],
+  "Yelan": [
+   "Sub-DPS"
+  ],
+  "Yoimiya": [
+   "DPS principal"
+  ],
+  "Yumemizuki Mizuki": [
+   "Soporte",
+   "Sub-DPS"
+  ],
+  "Yun Jin": [
+   "Soporte"
+  ],
+  "Zhongli": [
+   "Escudo",
+   "Soporte"
+  ],
+  "Zibai": []
+ }
+}

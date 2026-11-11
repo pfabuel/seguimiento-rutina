@@ -1,0 +1,15 @@
+{
+  "name": "genshin-tracker-data-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Genera los JSON de datos (en español) que usa la app Genshin Tracker",
+  "scripts": {
+    "build": "node build.mjs",
+    "refresh-static": "node refresh-static.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "genshin-db": "5.2.15"
+  }
+}

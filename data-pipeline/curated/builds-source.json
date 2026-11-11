@@ -1,0 +1,2133 @@
+{
+ "_comentario": "Recomendaciones ampliamente aceptadas por la comunidad. Claves = nombres en inglés de genshin-db (el pipeline los traduce al español). Los personajes que no aparecen se muestran como 'pendiente'.",
+ "fuente": "Consenso comunitario (guías de KQM, Game8 y similares), revisado a mano",
+ "versionJuego": "7.2",
+ "characters": {
+  "Furina": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Golden Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Vida %"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Festering Desire",
+     "Fleuve Cendre Ferryman"
+    ],
+    "5": [
+     "Splendor of Tranquil Waters",
+     "Key of Khaj-Nisut"
+    ],
+    "f2p": [
+     "Fleuve Cendre Ferryman"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [
+    [
+     "Neuvillette",
+     "Furina",
+     "Kaedehara Kazuha",
+     "Zhongli"
+    ]
+   ],
+   "notes": ""
+  },
+  "Neuvillette": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Marechaussee Hunter",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Bono de Daño Hydro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Sacrificial Jade",
+     "Prototype Amber"
+    ],
+    "5": [
+     "Tome of the Eternal Flow"
+    ],
+    "f2p": [
+     "Prototype Amber"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [
+    [
+     "Neuvillette",
+     "Furina",
+     "Kaedehara Kazuha",
+     "Zhongli"
+    ]
+   ],
+   "notes": ""
+  },
+  "Raiden Shogun": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Emblem of Severed Fate",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Recarga de Energía",
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro",
+     "ATQ %"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Recarga de Energía",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "\"The Catch\"",
+     "Kitain Cross Spear"
+    ],
+    "5": [
+     "Engulfing Lightning",
+     "Staff of Homa"
+    ],
+    "f2p": [
+     "\"The Catch\""
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Raiden Shogun",
+     "Xiangling",
+     "Xingqiu",
+     "Bennett"
+    ]
+   ],
+   "notes": ""
+  },
+  "Xiangling": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Emblem of Severed Fate",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Recarga de Energía",
+     "ATQ %",
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Recarga de Energía",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "\"The Catch\""
+    ],
+    "5": [
+     "Staff of Homa",
+     "Engulfing Lightning"
+    ],
+    "f2p": [
+     "\"The Catch\""
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Raiden Shogun",
+     "Xiangling",
+     "Xingqiu",
+     "Bennett"
+    ]
+   ],
+   "notes": ""
+  },
+  "Xingqiu": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Emblem of Severed Fate",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Bono de Daño Hydro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Recarga de Energía",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Sacrificial Sword",
+     "Favonius Sword"
+    ],
+    "5": [
+     "Primordial Jade Cutter"
+    ],
+    "f2p": [
+     "Fleuve Cendre Ferryman"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Raiden Shogun",
+     "Xiangling",
+     "Xingqiu",
+     "Bennett"
+    ]
+   ],
+   "notes": ""
+  },
+  "Bennett": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Noblesse Oblige",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Recarga de Energía",
+     "Vida %"
+    ],
+    "goblet": [
+     "Vida %"
+    ],
+    "circlet": [
+     "Bono de Curación",
+     "Vida %"
+    ]
+   },
+   "substats": [
+    "Recarga de Energía",
+    "Vida %"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Sword",
+     "Sapwood Blade"
+    ],
+    "5": [
+     "Aquila Favonia",
+     "Mistsplitter Reforged"
+    ],
+    "f2p": [
+     "Prototype Rancour"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Raiden Shogun",
+     "Xiangling",
+     "Xingqiu",
+     "Bennett"
+    ]
+   ],
+   "notes": "Su bono de ATQ escala con el ATQ base (personaje + arma)."
+  },
+  "Hu Tao": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Crimson Witch of Flames",
+       4
+      ]
+     ]
+    },
+    {
+     "pieces": [
+      [
+       "Marechaussee Hunter",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %",
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Vida %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "Dragon's Bane",
+     "Deathmatch"
+    ],
+    "5": [
+     "Staff of Homa"
+    ],
+    "f2p": [
+     "White Tassel"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [
+    [
+     "Hu Tao",
+     "Xingqiu",
+     "Yelan",
+     "Zhongli"
+    ]
+   ],
+   "notes": ""
+  },
+  "Kaedehara Kazuha": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Viridescent Venerer",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Maestría Elemental"
+    ],
+    "circlet": [
+     "Maestría Elemental"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Xiphos' Moonlight",
+     "Iron Sting"
+    ],
+    "5": [
+     "Freedom-Sworn"
+    ],
+    "f2p": [
+     "Iron Sting"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Neuvillette",
+     "Furina",
+     "Kaedehara Kazuha",
+     "Zhongli"
+    ]
+   ],
+   "notes": ""
+  },
+  "Zhongli": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Tenacity of the Millelith",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Vida %"
+    ],
+    "circlet": [
+     "Vida %"
+    ]
+   },
+   "substats": [
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Lance"
+    ],
+    "5": [
+     "Staff of Homa"
+    ],
+    "f2p": [
+     "Black Tassel"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [
+    [
+     "Neuvillette",
+     "Furina",
+     "Kaedehara Kazuha",
+     "Zhongli"
+    ]
+   ],
+   "notes": "Como escudo puro, prioriza Vida % en todo."
+  },
+  "Nahida": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Deepwood Memories",
+       4
+      ]
+     ]
+    },
+    {
+     "pieces": [
+      [
+       "Gilded Dreams",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Maestría Elemental",
+     "Bono de Daño Dendro"
+    ],
+    "circlet": [
+     "Maestría Elemental",
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Prob. CRIT / Daño CRIT",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Sacrificial Fragments",
+     "The Widsith"
+    ],
+    "5": [
+     "A Thousand Floating Dreams"
+    ],
+    "f2p": [
+     "Magic Guide"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [
+    [
+     "Alhaitham",
+     "Nahida",
+     "Kuki Shinobu",
+     "Xingqiu"
+    ]
+   ],
+   "notes": ""
+  },
+  "Yelan": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Emblem of Severed Fate",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Bono de Daño Hydro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Warbow",
+     "Sacrificial Bow"
+    ],
+    "5": [
+     "Aqua Simulacra"
+    ],
+    "f2p": [
+     "Fading Twilight"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [
+    [
+     "Hu Tao",
+     "Xingqiu",
+     "Yelan",
+     "Zhongli"
+    ]
+   ],
+   "notes": ""
+  },
+  "Ganyu": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Wanderer's Troupe",
+       4
+      ]
+     ]
+    },
+    {
+     "pieces": [
+      [
+       "Blizzard Strayer",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Cryo"
+    ],
+    "circlet": [
+     "Daño CRIT",
+     "Prob. CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Prototype Crescent",
+     "Blackcliff Warbow"
+    ],
+    "5": [
+     "Amos' Bow",
+     "Aqua Simulacra"
+    ],
+    "f2p": [
+     "Prototype Crescent"
+    ]
+   },
+   "talentPriority": "Ataque normal > Definitiva > Habilidad elemental",
+   "teams": [
+    [
+     "Ganyu",
+     "Bennett",
+     "Xiangling",
+     "Zhongli"
+    ]
+   ],
+   "notes": "Compañía Errante para Derretir; Exploradora de Nieve para Congelar."
+  },
+  "Kamisato Ayaka": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Blizzard Strayer",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Cryo"
+    ],
+    "circlet": [
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Daño CRIT",
+    "ATQ %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Amenoma Kageuchi",
+     "Finale of the Deep"
+    ],
+    "5": [
+     "Mistsplitter Reforged"
+    ],
+    "f2p": [
+     "Amenoma Kageuchi"
+    ]
+   },
+   "talentPriority": "Definitiva > Ataque normal > Habilidad elemental",
+   "teams": [
+    [
+     "Kamisato Ayaka",
+     "Shenhe",
+     "Kaedehara Kazuha",
+     "Sangonomiya Kokomi"
+    ]
+   ],
+   "notes": ""
+  },
+  "Yae Miko": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Golden Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "The Widsith",
+     "Oathsworn Eye"
+    ],
+    "5": [
+     "Kagura's Verity"
+    ],
+    "f2p": [
+     "Oathsworn Eye"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [
+    [
+     "Raiden Shogun",
+     "Yae Miko",
+     "Furina",
+     "Kaedehara Kazuha"
+    ]
+   ],
+   "notes": ""
+  },
+  "Fischl": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Golden Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "The Stringless"
+    ],
+    "5": [
+     "Aqua Simulacra"
+    ],
+    "f2p": [
+     "Prototype Crescent"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Sucrose": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Viridescent Venerer",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Maestría Elemental"
+    ],
+    "circlet": [
+     "Maestría Elemental"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Sacrificial Fragments"
+    ],
+    "5": [
+     "A Thousand Floating Dreams"
+    ],
+    "f2p": [
+     "Thrilling Tales of Dragon Slayers"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Venti": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Viridescent Venerer",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Bono de Daño Anemo",
+     "Maestría Elemental"
+    ],
+    "circlet": [
+     "Maestría Elemental",
+     "Prob. CRIT"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Recarga de Energía",
+    "Prob. CRIT / Daño CRIT"
+   ],
+   "weapons": {
+    "4": [
+     "The Stringless",
+     "Favonius Warbow"
+    ],
+    "5": [
+     "Elegy for the End"
+    ],
+    "f2p": [
+     "The Stringless"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Sangonomiya Kokomi": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Ocean-Hued Clam",
+       4
+      ]
+     ]
+    },
+    {
+     "pieces": [
+      [
+       "Tenacity of the Millelith",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Bono de Daño Hydro",
+     "Vida %"
+    ],
+    "circlet": [
+     "Bono de Curación"
+    ]
+   },
+   "substats": [
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Prototype Amber",
+     "Thrilling Tales of Dragon Slayers"
+    ],
+    "5": [
+     "Everlasting Moonglow"
+    ],
+    "f2p": [
+     "Prototype Amber"
+    ]
+   },
+   "talentPriority": "Definitiva > Ataque normal > Habilidad elemental",
+   "teams": [],
+   "notes": ""
+  },
+  "Alhaitham": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Gilded Dreams",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental",
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Dendro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Maestría Elemental",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Iron Sting"
+    ],
+    "5": [
+     "Light of Foliar Incision"
+    ],
+    "f2p": [
+     "Iron Sting"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [
+    [
+     "Alhaitham",
+     "Nahida",
+     "Kuki Shinobu",
+     "Xingqiu"
+    ]
+   ],
+   "notes": ""
+  },
+  "Navia": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Nighttime Whispers in the Echoing Woods",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Geo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Serpent Spine"
+    ],
+    "5": [
+     "Verdict"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Arlecchino": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Fragment of Harmonic Whimsy",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "Deathmatch",
+     "Missive Windspear"
+    ],
+    "5": [
+     "Crimson Moon's Semblance",
+     "Staff of Homa"
+    ],
+    "f2p": [
+     "White Tassel"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [
+    [
+     "Arlecchino",
+     "Bennett",
+     "Yelan",
+     "Kaedehara Kazuha"
+    ]
+   ],
+   "notes": "No recibe curación de forma normal."
+  },
+  "Clorinde": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Fragment of Harmonic Whimsy",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Finale of the Deep",
+     "The Black Sword"
+    ],
+    "5": [
+     "Absolution"
+    ],
+    "f2p": [
+     "Finale of the Deep"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [],
+   "notes": ""
+  },
+  "Wriothesley": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Marechaussee Hunter",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Cryo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Flowing Purity"
+    ],
+    "5": [
+     "Cashflow Supervision"
+    ],
+    "f2p": [
+     "Flowing Purity"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [],
+   "notes": ""
+  },
+  "Mavuika": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Obsidian Codex",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Earth Shaker"
+    ],
+    "5": [
+     "A Thousand Blazing Suns"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Xilonen": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Scroll of the Hero of Cinder City",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "DEF %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "DEF %"
+    ],
+    "circlet": [
+     "DEF %"
+    ]
+   },
+   "substats": [
+    "DEF %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Sword"
+    ],
+    "5": [
+     "Peak Patrol Song"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": "Necesita DEF alta para curar y reducir resistencias."
+  },
+  "Citlali": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Scroll of the Hero of Cinder City",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Maestría Elemental"
+    ],
+    "circlet": [
+     "Maestría Elemental"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Codex",
+     "Sacrificial Fragments"
+    ],
+    "5": [
+     "Starcaller's Watch"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Chasca": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Obsidian Codex",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Anemo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Flower-Wreathed Feathers"
+    ],
+    "5": [
+     "Astral Vulture's Crimson Plumage"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "",
+   "teams": [],
+   "notes": ""
+  },
+  "Mualani": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Obsidian Codex",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Bono de Daño Hydro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Vida %"
+   ],
+   "weapons": {
+    "4": [
+     "Ring of Yaxche",
+     "Sacrificial Jade"
+    ],
+    "5": [
+     "Surf's Up"
+    ],
+    "f2p": [
+     "Ring of Yaxche"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Ataque normal > Definitiva",
+   "teams": [],
+   "notes": ""
+  },
+  "Kinich": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Obsidian Codex",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Dendro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Earth Shaker"
+    ],
+    "5": [
+     "Fang of the Mountain King"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Escoffier": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Golden Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Bono de Daño Cryo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Recarga de Energía",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Lance"
+    ],
+    "5": [
+     "Symphonist of Scents"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Skirk": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Finale of the Deep Galleries",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Cryo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Finale of the Deep"
+    ],
+    "5": [
+     "Azurelight"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "",
+   "teams": [],
+   "notes": ""
+  },
+  "Emilie": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Unfinished Reverie",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Dendro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "\"The Catch\""
+    ],
+    "5": [
+     "Lumidouce Elegy"
+    ],
+    "f2p": [
+     "\"The Catch\""
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Chiori": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Golden Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "DEF %"
+    ],
+    "goblet": [
+     "Bono de Daño Geo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "DEF %"
+   ],
+   "weapons": {
+    "4": [
+     "Cinnabar Spindle"
+    ],
+    "5": [
+     "Uraku Misugiri"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Lyney": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Marechaussee Hunter",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "Prototype Crescent"
+    ],
+    "5": [
+     "The First Great Magic"
+    ],
+    "f2p": [
+     "Prototype Crescent"
+    ]
+   },
+   "talentPriority": "Ataque normal > Definitiva > Habilidad elemental",
+   "teams": [],
+   "notes": ""
+  },
+  "Tighnari": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Wanderer's Troupe",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental",
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Dendro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Maestría Elemental",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "The Stringless"
+    ],
+    "5": [
+     "Hunter's Path"
+    ],
+    "f2p": [
+     "Slingshot"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [],
+   "notes": ""
+  },
+  "Cyno": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Gilded Dreams",
+       4
+      ]
+     ]
+    },
+    {
+     "pieces": [
+      [
+       "Thundering Fury",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental",
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "Maestría Elemental",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Kitain Cross Spear"
+    ],
+    "5": [
+     "Staff of the Scarlet Sands"
+    ],
+    "f2p": [
+     "White Tassel"
+    ]
+   },
+   "talentPriority": "Ataque normal > Definitiva > Habilidad elemental",
+   "teams": [],
+   "notes": ""
+  },
+  "Eula": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Pale Flame",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Físico"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "The Unforged"
+    ],
+    "5": [
+     "Song of Broken Pines",
+     "Wolf's Gravestone"
+    ],
+    "f2p": [
+     "Snow-Tombed Starsilver"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Arataki Itto": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Husk of Opulent Dreams",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "DEF %"
+    ],
+    "goblet": [
+     "Bono de Daño Geo"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "DEF %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Serpent Spine"
+    ],
+    "5": [
+     "Redhorn Stonethresher"
+    ],
+    "f2p": [
+     "Whiteblind"
+    ]
+   },
+   "talentPriority": "Ataque normal > Definitiva > Habilidad elemental",
+   "teams": [],
+   "notes": ""
+  },
+  "Shenhe": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Noblesse Oblige",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %",
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "ATQ %"
+    ],
+    "circlet": [
+     "ATQ %"
+    ]
+   },
+   "substats": [
+    "ATQ %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Lance"
+    ],
+    "5": [
+     "Calamity Queller"
+    ],
+    "f2p": [
+     "Favonius Lance"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Diluc": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Crimson Witch of Flames",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %",
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "Serpent Spine"
+    ],
+    "5": [
+     "Wolf's Gravestone"
+    ],
+    "f2p": [
+     "Prototype Archaic"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Keqing": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Thundering Fury",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Electro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %",
+    "Maestría Elemental"
+   ],
+   "weapons": {
+    "4": [
+     "The Black Sword",
+     "Lion's Roar"
+    ],
+    "5": [
+     "Mistsplitter Reforged"
+    ],
+    "f2p": [
+     "Lion's Roar"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Klee": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Crimson Witch of Flames",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "ATQ %"
+    ],
+    "goblet": [
+     "Bono de Daño Pyro"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Prob. CRIT / Daño CRIT",
+    "ATQ %"
+   ],
+   "weapons": {
+    "4": [
+     "The Widsith"
+    ],
+    "5": [
+     "Lost Prayer to the Sacred Winds"
+    ],
+    "f2p": [
+     "Dodoco Tales"
+    ]
+   },
+   "talentPriority": "Ataque normal > Habilidad elemental > Definitiva",
+   "teams": [],
+   "notes": ""
+  },
+  "Kirara": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Tenacity of the Millelith",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Vida %"
+    ],
+    "circlet": [
+     "Vida %"
+    ]
+   },
+   "substats": [
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Sword"
+    ],
+    "5": [],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Layla": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Tenacity of the Millelith",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Vida %"
+    ],
+    "goblet": [
+     "Vida %"
+    ],
+    "circlet": [
+     "Vida %"
+    ]
+   },
+   "substats": [
+    "Vida %",
+    "Recarga de Energía"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Sword"
+    ],
+    "5": [
+     "Key of Khaj-Nisut"
+    ],
+    "f2p": []
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Faruzan": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Tenacity of the Millelith",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Recarga de Energía"
+    ],
+    "goblet": [
+     "Bono de Daño Anemo",
+     "ATQ %"
+    ],
+    "circlet": [
+     "Prob. CRIT",
+     "Daño CRIT"
+    ]
+   },
+   "substats": [
+    "Recarga de Energía",
+    "Prob. CRIT / Daño CRIT"
+   ],
+   "weapons": {
+    "4": [
+     "Favonius Warbow"
+    ],
+    "5": [
+     "Elegy for the End"
+    ],
+    "f2p": [
+     "Favonius Warbow"
+    ]
+   },
+   "talentPriority": "Definitiva > Habilidad elemental > Ataque normal",
+   "teams": [],
+   "notes": ""
+  },
+  "Kuki Shinobu": {
+   "sets": [
+    {
+     "pieces": [
+      [
+       "Gilded Dreams",
+       4
+      ]
+     ]
+    }
+   ],
+   "mainStats": {
+    "sands": [
+     "Maestría Elemental"
+    ],
+    "goblet": [
+     "Maestría Elemental"
+    ],
+    "circlet": [
+     "Maestría Elemental"
+    ]
+   },
+   "substats": [
+    "Maestría Elemental",
+    "Vida %"
+   ],
+   "weapons": {
+    "4": [
+     "Iron Sting",
+     "Toukabou Shigure"
+    ],
+    "5": [],
+    "f2p": [
+     "Iron Sting"
+    ]
+   },
+   "talentPriority": "Habilidad elemental > Definitiva > Ataque normal",
+   "teams": [
+    [
+     "Alhaitham",
+     "Nahida",
+     "Kuki Shinobu",
+     "Xingqiu"
+    ]
+   ],
+   "notes": ""
+  }
+ }
+}
