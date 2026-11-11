@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.SubcomposeAsyncImage
+import com.genshintracker.data.ImageSources
 import com.genshintracker.data.Material
 import com.genshintracker.data.MaterialKind
 import com.genshintracker.domain.GameClock
@@ -70,7 +71,7 @@ private val esFormat = NumberFormat.getIntegerInstance(Locale.forLanguageTag("es
 fun Long.fmt(): String = esFormat.format(this)
 fun Int.fmt(): String = esFormat.format(this.toLong())
 
-/** Imagen remota con caché y un recuadro de color mientras carga o si falla. */
+/** Imagen remota con caché; si falla el servidor principal prueba el de respaldo y, si no, deja un recuadro de color. */
 @Composable
 fun GameImage(
     url: String?,
@@ -80,13 +81,15 @@ fun GameImage(
     shape: RoundedCornerShape = RoundedCornerShape(10.dp),
 ) {
     val bg = rarity?.let { rarityColor(it).copy(alpha = 0.25f) } ?: MaterialTheme.colorScheme.surfaceVariant
+    var current by remember(url) { mutableStateOf(url) }
     SubcomposeAsyncImage(
-        model = url,
+        model = current,
         contentDescription = null,
         contentScale = contentScale,
         modifier = modifier.clip(shape).background(bg),
         loading = { Box(Modifier.fillMaxSize().background(bg)) },
         error = { Box(Modifier.fillMaxSize().background(bg)) },
+        onError = { ImageSources.fallbackFor(current)?.let { current = it } },
     )
 }
 

@@ -414,7 +414,8 @@ const meta = {
   gameVersion,
   generatedAt: new Date().toISOString(),
   source: `genshin-db ${gdbPkg.version}`,
-  imageBaseUrl: 'https://enka.network/ui/',
+  imageBaseUrl: 'https://gi.yatta.moe/assets/UI/',
+  imageFallbackUrl: 'https://enka.network/ui/',
   counts: { characters: characters.length, weapons: weapons.length, materials: materials.length },
 };
 

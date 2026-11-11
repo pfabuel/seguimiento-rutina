@@ -209,7 +209,7 @@ fun SettingsScreen(nav: Nav, vm: SettingsViewModel = hiltViewModel()) {
                     Text(
                         "Genshin Tracker es una herramienta no oficial de uso personal, sin relación con HoYoverse. " +
                             "Genshin Impact, sus imágenes y textos son propiedad de HoYoverse / COGNOSPHERE. " +
-                            "Las imágenes se descargan de Enka.Network y se guardan en caché; la app no hace otras llamadas a internet salvo la importación por UID.",
+                            "Las imágenes se descargan de Project Amber (gi.yatta.moe), o de Enka.Network como respaldo, y se guardan en caché; la app no hace otras llamadas a internet salvo la importación por UID.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

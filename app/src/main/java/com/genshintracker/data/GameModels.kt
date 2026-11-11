@@ -10,6 +10,7 @@ data class Meta(
     val generatedAt: String,
     val source: String,
     val imageBaseUrl: String,
+    val imageFallbackUrl: String? = null,
 )
 
 @Serializable
@@ -235,11 +236,28 @@ data class GameData(
     val weaponById: Map<String, Weapon> = weapons.associateBy { it.id }
     val materialById: Map<String, Material> = materials.associateBy { it.id }
 
+    /** URL de una imagen. Si falla, [GameImage] reintenta con [fallbackImageUrl]. */
     fun imageUrl(name: String?): String? = name?.let { "${meta.imageBaseUrl}$it.png" }
+
+    init {
+        ImageSources.primary = meta.imageBaseUrl
+        ImageSources.fallback = meta.imageFallbackUrl
+    }
 
     /** Personajes que suelen usar un arma (según los builds). */
     fun charactersRecommendingWeapon(weaponId: String): List<Character> =
         builds.characters.filter { (_, b) ->
             (b.weapons.fiveStar + b.weapons.fourStar + b.weapons.f2p).any { it.id == weaponId }
         }.keys.mapNotNull { characterById[it] }
+}
+
+/** Servidores de imágenes (principal y de respaldo), configurados desde meta.json. */
+object ImageSources {
+    @Volatile var primary: String = "https://gi.yatta.moe/assets/UI/"
+    @Volatile var fallback: String? = "https://enka.network/ui/"
+
+    fun fallbackFor(url: String?): String? {
+        val fb = fallback ?: return null
+        return if (url != null && url.startsWith(primary)) fb + url.removePrefix(primary) else null
+    }
 }

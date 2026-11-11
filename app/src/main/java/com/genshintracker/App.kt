@@ -17,6 +17,7 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.crossfade
 import com.genshintracker.data.Settings
 import com.genshintracker.data.SettingsRepository
@@ -42,6 +43,9 @@ class GenshinTrackerApp : Application(), SingletonImageLoader.Factory {
     // Imágenes: se descargan una vez y se guardan en caché en disco (hasta 300 MB).
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
+            // Registro explícito del descargador HTTP: en release, R8 rompe el descubrimiento
+            // automático por ServiceLoader y Coil se quedaría sin poder bajar imágenes.
+            .components { add(OkHttpNetworkFetcherFactory()) }
             .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.2).build() }
             .diskCache {
                 DiskCache.Builder()

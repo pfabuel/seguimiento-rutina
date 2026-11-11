@@ -155,7 +155,7 @@ Otros archivos del pipeline:
 
 - **Stack**: Kotlin, Jetpack Compose + Material 3, MVVM, Room (progreso), DataStore (ajustes), Hilt, Coil 3 (imágenes con caché en disco de hasta 300 MB), kotlinx.serialization, WorkManager (aviso de resina). minSdk 26, targetSdk 36.
 - **Datos (versión 7.2)**: `genshin-db` 5.2.15, que cubre la 7.2 actual. Seis materiales de la 7.2 aún no tienen ficha en `genshin-db`: se generan con el nombre que aparece en los costes y el tipo deducido (sin «dónde se consigue»).
-- **Imágenes**: desde `enka.network/ui/` (se descargan la primera vez y quedan en caché).
+- **Imágenes**: desde Project Amber (`gi.yatta.moe`, tiene casi todas, incluidas las de la 7.2) y, si alguna falla, desde `enka.network` como respaldo. Se descargan la primera vez y quedan en caché, así que hace falta internet la primera vez que se ve cada imagen.
 - **Validación** (`data-pipeline/test` y `app/src/test`): un 5★ de 1 a 90 suma 1+9+9+6 gemas, 46 de jefe, 168 especialidades, 18/30/36 drops comunes y 420.000 Mora; un talento de 1 a 10, 3+21+38 libros, 6/22/31 drops, 6 de jefe semanal, 1 Corona y 1.652.500 Mora. También hay tests del día de juego (reinicio a las 04:00 por servidor) y de la calculadora.
 - **Resina**: máximo 200, 1 cada 8 min; dominios 20, jefes 40, semanales 30 (las 3 primeras) / 60. Los rendimientos por ejecución son **aproximados** (Nivel de Mundo 8-9) y editables en `data-pipeline/build.mjs` (`approxYield`).
 - **Viajero**: una entrada por elemento. Usa libros distintos según el talento; la app muestra los costes del primero.

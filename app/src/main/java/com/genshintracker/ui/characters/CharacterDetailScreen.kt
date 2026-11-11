@@ -145,7 +145,8 @@ private fun Header(ui: CharacterDetailUi, vm: CharacterDetailViewModel) {
             contentScale = ContentScale.Crop,
             shape = RoundedCornerShape(0.dp),
         )
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to MaterialTheme.colorScheme.background)))
+        val bgc = MaterialTheme.colorScheme.background
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to bgc.copy(alpha = 0.15f), 0.35f to bgc.copy(alpha = 0.35f), 0.7f to bgc.copy(alpha = 0.85f), 1f to bgc)))
         Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
             RarityStars(c.rarity, 16.dp)
             Text(c.name, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
